@@ -240,32 +240,15 @@ button:active:not([aria-disabled=true]),a:active{box-shadow:inset 0 0 0 999px rg
 </sc-for>
 </sc-if>
 <sc-if value="{{showAFaire}}" hint-placeholder-val="{{false}}">
-<sc-if value="{{aInstall}}" hint-placeholder-val="{{true}}">
-<section aria-label="Installer l'appli" style="background: #16181D; color: #FFFFFF; border-radius: 18px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px">
-<span style="font-size: 17px; font-weight: 700">Installe KERYGMA sur ton téléphone</span>
-<span style="font-size: 15px; line-height: 1.45; color: #D9DAE0">Une icône sur l'écran d'accueil, et les rappels arrivent comme des messages. Sur iPhone, c'est obligatoire pour les notifications.</span>
-<sc-if value="{{installVoir}}" hint-placeholder-val="{{false}}">
-<ol style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; font-size: 15px; line-height: 1.45">
-<li><strong>iPhone</strong> : dans Safari, touche le bouton Partager (le carré avec une flèche), puis « Sur l'écran d'accueil », puis « Ajouter ».</li>
-<li><strong>Android</strong> : dans Chrome, touche les trois points en haut à droite, puis « Installer l'application ».</li>
-<li>Ouvre KERYGMA depuis la nouvelle icône et accepte les notifications.</li>
-</ol>
-</sc-if>
-<div style="display: flex; gap: 8px; flex-wrap: wrap">
-<button type="button" onClick="{{installToggle}}" style="min-height: 44px; padding: 0 16px; border-radius: 12px; border: 0; background: #FFFFFF; color: #16181D; font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer">{{installBouton}}</button>
-<button type="button" onClick="{{installPlusTard}}" style="min-height: 44px; padding: 0 16px; border-radius: 12px; border: 1px solid #5B5F6B; background: transparent; color: #FFFFFF; font-family: inherit; font-size: 15px; font-weight: 600; cursor: pointer">Plus tard</button>
-</div>
-</section>
-</sc-if>
 <sc-if value="{{aAFaire}}" hint-placeholder-val="{{true}}">
 <h2 style="margin: 0; font-family: 'Space Grotesk', Inter, sans-serif; font-size: 21px; line-height: 1.2; font-weight: 700">{{aFaireTitre}}</h2>
 </sc-if>
 <sc-for list="{{demandesEchange}}" as="de" hint-placeholder-count="1">
 <article aria-label="Demande d'échange" style="background: #FFFFFF; border: 1px solid #E7E3DA; border-radius: 18px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px">
-<span style="font-size: 13px; font-weight: 700; color: #8A5300">Demande d'échange</span>
+<span style="font-size: 15px; font-weight: 700; color: #8A5300">⇄ Demande d'échange</span>
 <span style="font-size: 18px; font-weight: 700">{{de.titre}}</span>
-<span style="font-size: 15px; line-height: 1.45; color: #3D4049">{{de.texte}}</span>
-<span style="font-size: 14px; color: #5B5F6B">{{de.horaire}}</span>
+<span style="font-size: 16px; line-height: 1.45; color: #2B2E36">{{de.texte}}</span>
+<span style="font-size: 15px; color: #454954">{{de.horaire}}</span>
 <sc-if value="{{de.enAttente}}" hint-placeholder-val="{{true}}">
 <span style="display: flex; gap: 8px; margin-top: 4px">
 <button type="button" onClick="{{de.accepter}}" style="flex: 1; min-height: 48px; border-radius: 12px; border: 0; background: #146C3A; color: #FFFFFF; font-family: inherit; font-size: 16px; font-weight: 600; cursor: pointer">J'accepte</button>
@@ -282,10 +265,10 @@ button:active:not([aria-disabled=true]),a:active{box-shadow:inset 0 0 0 999px rg
 <sc-for list="{{demandes}}" as="dm" hint-placeholder-count="2">
 <article data-demande="{{dm.cle}}" style="background: #FFFFFF; border: 1px solid #E7E3DA; border-radius: 18px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px">
 <span style="font-size: 18px; font-weight: 700">{{dm.titre}}</span>
-<span style="font-size: 15px; color: #3D4049">{{dm.sous}}</span>
-<span style="font-size: 14px; color: #5B5F6B">{{dm.horaire}}</span>
+<span style="font-size: 15px; color: #2B2E36">{{dm.sous}}</span>
+<span style="font-size: 15px; color: #454954">{{dm.horaire}}</span>
 <sc-if value="{{dm.conflit}}" hint-placeholder-val="{{false}}">
-<span style="margin-top: 4px; padding: 10px 12px; border-radius: 12px; background: #FBE7E7; color: #A12626; font-size: 14px; line-height: 1.45; font-weight: 600">{{dm.conflitTexte}}</span>
+<span style="margin-top: 4px; padding: 10px 12px; border-radius: 12px; background: #FBE7E7; color: #A12626; font-size: 14px; line-height: 1.45; font-weight: 600">⚠ {{dm.conflitTexte}}</span>
 <span style="display: flex; gap: 8px; margin-top: 4px">
 <button type="button" onClick="{{dm.remplacer}}" style="flex: 1; min-height: 44px; border-radius: 12px; border: 1px solid #D6D1C6; background: #FFFFFF; color: #16181D; font-family: inherit; font-size: 15px; font-weight: 600; cursor: pointer">Me faire remplacer ici</button>
 <button type="button" onClick="{{dm.garder}}" style="flex: 1; min-height: 44px; border-radius: 12px; border: 1px solid #D6D1C6; background: #FFFFFF; color: #16181D; font-family: inherit; font-size: 15px; font-weight: 600; cursor: pointer">Garder les deux</button>
@@ -301,27 +284,44 @@ button:active:not([aria-disabled=true]),a:active{box-shadow:inset 0 0 0 999px rg
 </sc-for>
 </sc-if>
 <h2 style="margin: 12px 0 0; font-family: 'Space Grotesk', Inter, sans-serif; font-size: 21px; line-height: 1.2; font-weight: 700">{{accueilTitre}}</h2>
-<section aria-label="Ce dimanche" style="flex-shrink: 0; background: #FFFFFF; border: 1px solid #E7E3DA; border-radius: 18px; overflow: hidden">
+<section aria-label="Ce dimanche" style="flex-shrink: 0; background: #3B3FD8; color: #FFFFFF; border-radius: 22px; overflow: hidden; padding: 6px 0">
 <sc-for list="{{accueilServices}}" as="ac" hint-placeholder-count="1">
-<button type="button" onClick="{{ac.ouvrir}}" style="display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 64px; width: 100%; padding: 10px 16px; border: 0; border-bottom: 1px solid {{ac.sep}}; background: transparent; text-align: left; font-family: inherit; color: #16181D; cursor: pointer">
+<button type="button" onClick="{{ac.ouvrir}}" style="display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 76px; width: 100%; padding: 12px 18px; border: 0; border-bottom: 1px solid rgba(255,255,255,0.25); background: transparent; text-align: left; font-family: inherit; color: #FFFFFF; cursor: pointer">
 <span style="display: flex; flex-direction: column; gap: 2px; min-width: 0">
-<span style="font-size: 16px; font-weight: 700">{{ac.titre}}</span>
-<span style="font-size: 14px; color: #3D4049">{{ac.sous}}</span>
+<span style="font-family: 'Space Grotesk', Inter, sans-serif; font-size: 22px; line-height: 1.15; font-weight: 700">{{ac.titre}}</span>
+<span style="font-size: 16px; color: #FFFFFF">{{ac.sous}}</span>
 </span>
-<span style="flex: 0 0 auto; font-size: 13px; font-weight: 700; padding: 4px 9px; border-radius: 8px; background: {{ac.bg}}; color: {{ac.fg}}">{{ac.statut}}</span>
+<span style="flex: 0 0 auto; font-size: 14px; font-weight: 700; padding: 5px 10px; border-radius: 8px; background: {{ac.bg}}; color: {{ac.fg}}">{{ac.statut}}</span>
 </button>
 </sc-for>
 </section>
 <h2 style="margin: 12px 0 0; font-family: 'Space Grotesk', Inter, sans-serif; font-size: 21px; line-height: 1.2; font-weight: 700">Annonces</h2>
 <sc-for list="{{annonces}}" as="a" hint-placeholder-count="2">
 <article style="background: #FFFFFF; border: 1px solid #E7E3DA; border-radius: 18px; padding: 12px 16px; display: flex; flex-direction: column; gap: 2px">
-<span style="font-size: 13px; font-weight: 600; color: {{accent}}">{{a.tag}}</span>
+<span style="font-size: 14px; font-weight: 600; color: {{accent}}">{{a.tag}}</span>
 <span style="font-size: 16px; font-weight: 700">{{a.titre}}</span>
-<span style="font-size: 15px; line-height: 1.45; color: #3D4049">{{a.texte}}</span>
+<span style="font-size: 16px; line-height: 1.45; color: #2B2E36">{{a.texte}}</span>
 </article>
 </sc-for>
 <sc-if value="{{aPlusAnnonces}}" hint-placeholder-val="{{true}}">
 <button type="button" onClick="{{toggleAnnonces}}" style="align-self: flex-start; min-height: 44px; padding: 0 4px; border: 0; background: transparent; color: {{accent}}; font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer">{{annoncesBouton}}</button>
+</sc-if>
+<sc-if value="{{aInstall}}" hint-placeholder-val="{{true}}">
+<section aria-label="Installer l'appli" style="background: #FFFFFF; color: #16181D; border: 1px dashed #B9B3A6; border-radius: 18px; padding: 12px 16px; display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 17px; font-weight: 700">Installe KERYGMA sur ton téléphone</span>
+<span style="font-size: 15px; line-height: 1.45; color: #2B2E36">Une icône sur l'écran d'accueil, et les rappels arrivent comme des messages. Sur iPhone, c'est obligatoire pour les notifications.</span>
+<sc-if value="{{installVoir}}" hint-placeholder-val="{{false}}">
+<ol style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; font-size: 15px; line-height: 1.45">
+<li><strong>iPhone</strong> : dans Safari, touche le bouton Partager (le carré avec une flèche), puis « Sur l'écran d'accueil », puis « Ajouter ».</li>
+<li><strong>Android</strong> : dans Chrome, touche les trois points en haut à droite, puis « Installer l'application ».</li>
+<li>Ouvre KERYGMA depuis la nouvelle icône et accepte les notifications.</li>
+</ol>
+</sc-if>
+<div style="display: flex; gap: 8px; flex-wrap: wrap">
+<button type="button" onClick="{{installToggle}}" style="min-height: 44px; padding: 0 16px; border-radius: 12px; border: 0; background: #16181D; color: #FFFFFF; font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer">{{installBouton}}</button>
+<button type="button" onClick="{{installPlusTard}}" style="min-height: 44px; padding: 0 16px; border-radius: 12px; border: 1px solid #D6D1C6; background: transparent; color: #16181D; font-family: inherit; font-size: 15px; font-weight: 600; cursor: pointer">Plus tard</button>
+</div>
+</section>
 </sc-if>
 </sc-if>
 <sc-if value="{{showMoi}}" hint-placeholder-val="{{false}}">

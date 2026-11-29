@@ -2,6 +2,12 @@
 
 Une entrée par séance, la plus récente en haut. Format : date · qui · ce qui a été fait · décisions · reste à faire.
 
+## 2026-11-29 · Pablo (avec Claude Code) · test du skill Impeccable sur l'Accueil du serviteur
+
+- `PRODUCT.md` et `DESIGN.md` ajoutés (décision : lisibilité pour tous avant le style).
+- Accueil de Lucas : « Ce dimanche » en grand bloc plein, encart d'installation discret et en bas, états avec symbole et mot, textes plus grands et plus contrastés. Build et tests verts.
+- Reste : republier l'aperçu serviteur ; étendre au responsable et au coordinateur si validé.
+
 ## 2026-11-28 (suite) · Pablo (avec Claude Code) · nouvel Accueil, 3 onglets, autres équipes du culte
 
 **Décisions** (détail dans `docs/decisions.md`)
