@@ -6,7 +6,7 @@ Rappel : le dépôt est public. Pas de vrais noms de l'église ni d'infos privé
 
 ## Pour Manuel
 
-(rien pour l'instant)
+- 2026-12-02 · Pablo : je relance la question des notifications (WhatsApp, 21/11). L'idée : quand un serviteur demande à se faire remplacer, et en fait pour tous les services (nouvelle demande, planning envoyé, tâche), la personne concernée est prévenue tout de suite, idéalement sur WhatsApp. Ce qu'on a vu : (1) l'envoi automatique sur WhatsApp passe par un compte WhatsApp Business officiel (un numéro pour l'appli, des modèles de messages validés à l'avance) ; c'est payant à chaque message et il faut le numéro de chacun, alors que notre règle interdit les numéros ; il faudrait la changer et mieux protéger les données. (2) Sans ça : les notifications de l'appli elle-même (gratuites, sans numéro ; sur iPhone il faut ajouter l'appli à l'écran d'accueil), l'e-mail en secours, et un bouton « Envoyer sur WhatsApp » qui ouvre WhatsApp avec le message prêt (gratuit, mais pas automatique). Ma proposition : une seule mécanique d'alertes pour tous les événements, et chacun choisit comment il est prévenu (appli, e-mail, plus tard WhatsApp si on le décide). Qu'est-ce que tu en penses, et est-ce faisable côté serveur ?
 
 ## Pour Pablo
 
