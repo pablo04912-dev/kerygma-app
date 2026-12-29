@@ -2,6 +2,21 @@
 
 Une entrée par séance, la plus récente en haut. Format : date · qui · ce qui a été fait · décisions · reste à faire.
 
+## 2026-12-29 · Manuel (avec Claude) · module « Suivi des Groupes de Maison » partagé
+
+**Fait**
+- Ajout du dossier `suivi-gdm/` : la page de l'appli de suivi des groupes de maison (présence des leaders à la réunion mensuelle, feuille d'appel de chaque groupe) et un README qui explique ce qu'elle fait.
+- Aucune donnée de l'église dans le dépôt : noms, groupes, présences et identifiant du Google Sheet restent dans la base de l'appli. Lien et accès dans le Drive "Kerygma App".
+- L'appli suit le Google Sheet « Suivi GdM » : passage en 2027 (2026 gardée en archive, lecture seule), bouton « Enregistrer les présences » qui réécrit le Sheet, mise à jour depuis le Sheet avec aperçu.
+
+**Décisions**
+- Rôles du module : Leader d'un groupe de maison (ne voit que son groupe), Responsable des groupes de maison et Pasteur (voient tout). « Comptes et rôles » réservé à la responsable et à l'administrateur.
+- Inscription avec mot de passe ; second mot de passe pour Responsable et Pasteur. Empreintes seulement.
+
+**Reste à faire**
+- Tester en vrai avec la responsable des groupes de maison et quelques leaders.
+- Seul le compte de Manuel peut écrire dans le Google Sheet : les présences saisies par d'autres attendent son envoi (ou une tâche programmée à créer).
+
 ## 2026-11-29 · Pablo (avec Claude Code) · test du skill Impeccable sur l'Accueil du serviteur
 
 - `PRODUCT.md` et `DESIGN.md` ajoutés (décision : lisibilité pour tous avant le style).

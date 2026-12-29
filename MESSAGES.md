@@ -10,7 +10,7 @@ Rappel : le dépôt est public. Pas de vrais noms de l'église ni d'infos privé
 
 ## Pour Pablo
 
-(rien pour l'instant)
+- 2026-12-29 · Manuel : je te partage le module de test « Suivi des Groupes de Maison » (dossier `suivi-gdm/`, tout est expliqué dans son README). C'est une appli à part qui reprend le Google Sheet de suivi des GdM : présence des leaders à la réunion du mois, feuille d'appel de chaque groupe, rôles leader / responsable / pasteur. Le lien et les mots de passe sont dans le Drive "Kerygma App" (document « Suivi des Groupes de Maison · accès »). Dis-moi ce que tu en penses ; on la teste en vrai bientôt.
 
 ## Déjà lus
 
