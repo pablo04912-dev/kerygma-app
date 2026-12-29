@@ -14,7 +14,7 @@ Ce fichier ne contient aucune donnée de l'église : les noms, les groupes, les 
 
 ## Ce qu'elle fait
 
-- **Connexion obligatoire** avec un compte Claude (possible avec Google), puis création d'un profil : prénom et nom, rôle (Leader d'un groupe de maison, Responsable des groupes de maison, Pasteur). Mot de passe d'inscription pour tous, second mot de passe pour Responsable et Pasteur (enregistrés en empreinte, jamais en clair).
+- **Connexion obligatoire** avec un compte Claude (possible avec Google), puis création d'un profil : prénom et nom, rôle (Leader d'un groupe de maison, Responsable des groupes de maison, Pasteur). Un seul mot de passe selon le rôle : un pour les leaders, un pour Responsable et Pasteur (enregistrés en empreinte, jamais en clair).
 - **Droits** : un leader ne voit que la feuille d'appel de son groupe. Responsable et pasteur voient tout. Seuls la responsable et l'administrateur gèrent « Comptes et rôles ».
 - **Réunion des leaders** : grille leaders × mois, graphique, filtres (absents à la dernière réunion, 0 présence, assidus à 80 % ou plus), bouton « Enregistrer les présences ». Une année courante (2027) et les années passées en archive, en lecture seule.
 - **Saisir ma réunion** : date, réunion tenue ou annulée (par les membres ou le leader), feuille d'appel, observations, historique.

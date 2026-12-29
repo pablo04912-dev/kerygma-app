@@ -11,7 +11,7 @@ Une entrée par séance, la plus récente en haut. Format : date · qui · ce qu
 
 **Décisions**
 - Rôles du module : Leader d'un groupe de maison (ne voit que son groupe), Responsable des groupes de maison et Pasteur (voient tout). « Comptes et rôles » réservé à la responsable et à l'administrateur.
-- Inscription avec mot de passe ; second mot de passe pour Responsable et Pasteur. Empreintes seulement.
+- Inscription avec un seul mot de passe selon le rôle (un pour les leaders, un pour Responsable et Pasteur). Empreintes seulement.
 
 **Reste à faire**
 - Tester en vrai avec la responsable des groupes de maison et quelques leaders.

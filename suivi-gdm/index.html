@@ -155,7 +155,7 @@ label.t{font-size:14px;font-weight:600;color:var(--mute);display:block;margin-bo
         </div></div>
       <div id="oGrpWrap" hidden><label class="t" for="oGrp">Mon groupe</label><select id="oGrp"></select><p class="note" id="oGrpLock" hidden style="margin:6px 0 0">Pour changer de groupe, demandez au responsable des groupes de maison.</p></div>
       <div id="oRpWrap" hidden><label class="t" for="oRp">Mot de passe Responsable / Pasteur</label><input id="oRp" type="password" autocomplete="off"><p class="note" style="margin:6px 0 0">Ce mot de passe valide tout de suite le rôle Responsable ou Pasteur.</p></div>
-      <div id="oPwWrap"><label class="t" for="oPw">Mot de passe d'inscription</label><input id="oPw" type="password" autocomplete="off"><p class="note" style="margin:6px 0 0">Donné par le responsable des groupes de maison.</p></div>
+      <div id="oPwWrap"><label class="t" for="oPw">Mot de passe leader</label><input id="oPw" type="password" autocomplete="off"><p class="note" style="margin:6px 0 0">Donné par la responsable des groupes de maison.</p></div>
       <div class="row"><button class="btn acc" id="oSave">Créer mon compte</button><button type="button" class="btn ghost" id="oCancel" hidden style="flex:0 0 auto">Annuler</button></div>
       <p class="note" id="oMsg" style="margin:0"></p>
     </form>
@@ -418,14 +418,14 @@ function access(){const m=st.me;if(!m)return null;const v=st.vals[st.uid];
   return{role:'attente',demande:m.role}}
 function needRolePw(){const r=document.querySelector('#oRoles input:checked')?.value,m=st.me;if(!FULL(r))return false;
   if(st.owner)return false;if(m&&m.role===r&&(keyOk({...m,id:st.uid})||(st.vals[st.uid]&&st.vals[st.uid].role===r)))return false;return true}
-function syncOnbFields(){const r=document.querySelector('#oRoles input:checked')?.value;$('#oGrpWrap').hidden=r!=='leader';$('#oRpWrap').hidden=!needRolePw()}
+function syncOnbFields(){const r=document.querySelector('#oRoles input:checked')?.value;$('#oGrpWrap').hidden=r!=='leader';$('#oRpWrap').hidden=!needRolePw();$('#oPwWrap').hidden=st.editing||st.owner||FULL(r)||!r}
 function fillOnbGroups(){const sel=$('#oGrp'),keep=sel.value||(st.me&&st.me.groupe)||'';
   sel.innerHTML='<option value="">Choisir mon groupe…</option>'+st.groupes.map(g=>`<option value="${esc(g.id)}">${esc(g.nom)} · ${esc(g.type)}</option>`).join('');sel.value=keep}
 function openOnb(edit){fillOnbGroups();$('#gate').hidden=true;$('#app').hidden=true;$('#nav').hidden=true;$('#onb').hidden=false;
   $('#oTitle').textContent=edit?'Modifier mon profil':'Créer mon compte';$('#oSave').textContent=edit?'Enregistrer':'Créer mon compte';$('#oCancel').hidden=!edit;$('#oMsg').textContent='';
   const m=st.me||{};$('#oNom').value=m.nom||st.defName||'';document.querySelectorAll('#oRoles input').forEach(r=>r.checked=r.value===m.role);$('#oGrpWrap').hidden=m.role!=='leader';
   const lock=!!(edit&&m.groupe&&st.acc&&st.acc.role==='leader');$('#oGrp').disabled=lock;$('#oGrpLock').hidden=!lock;
-  st.editing=!!edit;$('#oPwWrap').hidden=!!edit||st.owner;$('#oPw').value='';$('#oRp').value='';syncOnbFields()}
+  st.editing=!!edit;$('#oPw').value='';$('#oRp').value='';syncOnbFields()}
 $('#oRoles').onchange=syncOnbFields;
 $('#oCancel').onclick=()=>{st.forceApply=true;applyAccess()};
 $('#editProfile').onclick=()=>openOnb(true);
@@ -433,7 +433,7 @@ $('#onbForm').onsubmit=async e=>{e.preventDefault();const role=document.querySel
   let groupe=role==='leader'?$('#oGrp').value:'';if($('#oGrp').disabled&&st.me)groupe=st.me.groupe;
   if(!nom||!role)return;if(role==='leader'&&!groupe){$('#oMsg').textContent='Choisissez votre groupe.';return}
   if(!st.cfg){$('#oMsg').textContent='Chargement en cours, réessayez dans un instant.';return}
-  if(!st.editing&&!st.owner&&await sha('kgm:'+$('#oPw').value.trim().toLowerCase())!==st.cfg.inscription){$('#oMsg').textContent="Mot de passe d'inscription incorrect.";$('#oPw').focus();return}
+  if(!st.editing&&!st.owner&&!FULL(role)&&await sha('kgm:'+$('#oPw').value.trim().toLowerCase())!==st.cfg.inscription){$('#oMsg').textContent='Mot de passe leader incorrect.';$('#oPw').focus();return}
   let cle=st.me&&st.me.role===role&&st.me.cle||'';
   if(needRolePw()){if(await sha('kgm:'+$('#oRp').value.trim().toLowerCase())!==st.cfg.role){$('#oMsg').textContent='Mot de passe Responsable / Pasteur incorrect.';$('#oRp').focus();return}cle=await sha(st.uid+':'+st.cfg.role);st.keys[st.uid]=cle}
   if(!FULL(role))cle='';
