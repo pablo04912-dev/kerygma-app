@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kerygma · Groupes de maison</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: sobre, pratique — l'outil de pointage de l'église Kerygma
+   IDEA: le carnet d'appel de la cellule, case cochée par case cochée
+   PICTURE: la grille de présence vivante (leaders × mois) et la liste d'appel
+   COLOUR and TYPE: noir, blanc, rouge Kerygma #a00000 ; Bebas Neue (titres) + Manrope
+   LAYOUT: bandeau noir au logo, onglets, outil en haut, détails dessous */
+:root{color-scheme:light;
+--bg:#ffffff;--ink:#111111;--mute:#666262;
+--plum:#111111;--plum2:#232020;--line:#e4e1e1;
+--acc:#a00000;--ok:#a00000;--card:#fafafa;--on:#ffffff}
+:root[data-theme]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{background:#fff}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+header{background:#0b0b0b;color:#fff;padding:22px max(5vw,16px) 0;border-bottom:4px solid #a00000}
+.logo{display:flex;align-items:flex-end;gap:14px;margin-bottom:10px}
+.wm{font:400 44px/0.85 'Bebas Neue',Oswald,sans-serif;letter-spacing:.04em}.wm b{color:#a00000;font-weight:400;font-size:1.25em}
+.wm small{display:block;font:500 12px Manrope,sans-serif;letter-spacing:.5em;color:#bdbdbd;margin-top:6px;padding-left:4px}
+h1{font:400 clamp(28px,4vw,42px)/1.05 'Bebas Neue',Oswald,sans-serif;letter-spacing:.02em;margin:0 0 16px;text-wrap:balance}
+header p{margin:0 0 18px;color:#bdbdbd;font-size:15px}
+nav{display:flex;gap:4px;overflow-x:auto}
+nav button{flex:none;background:none;border:0;color:#fff;font:600 15px Manrope,sans-serif;padding:12px 16px;border-radius:12px 12px 0 0;cursor:pointer;min-height:44px}
+nav button[aria-selected=true]{background:#a00000;color:#fff}
+.band{padding:clamp(20px,3vw,40px) max(5vw,16px);max-width:1240px;margin:0 auto}
+h2{font:400 28px/1.1 'Bebas Neue',Oswald,sans-serif;letter-spacing:.02em;margin:0 0 6px}
+.sub{color:var(--mute);margin:0 0 18px;font-size:15px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:22px}
+.kpi{background:#232020;color:#fff;border-radius:14px;padding:14px 16px}
+.kpi b{color:#fff;display:block;font-size:clamp(26px,4vw,34px);line-height:1.1;font-weight:800}
+.kpi span{font-size:14px;color:#fff}
+.chart{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:8px;align-items:end;height:170px;margin:6px 0 4px;border-bottom:1px solid var(--line)}
+.col{display:flex;flex-direction:column;justify-content:flex-end;height:100%;align-items:center;gap:4px}
+.col i{display:block;width:100%;max-width:46px;background:var(--acc);border-radius:4px 4px 0 0;transition:height .3s}
+.col em{font-style:normal;font-weight:700;font-size:14px}
+.axis{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:8px;font-size:13px;color:var(--mute);text-align:center;margin-bottom:26px}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 12px}
+input,select,textarea{font:16px Manrope,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px}
+input[type=date]{color-scheme:light;background:#fff;color:#111}
+input[type=date]::-webkit-calendar-picker-indicator{opacity:1;cursor:pointer;width:20px;height:20px;filter:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23111' stroke-width='2' stroke-linecap='round'%3E%3Crect x='3' y='5' width='18' height='16' rx='2'/%3E%3Cpath d='M3 10h18M8 3v4M16 3v4'/%3E%3C/svg%3E") center/20px no-repeat}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.btn{font:700 15px Manrope,sans-serif;border:0;border-radius:10px;padding:10px 16px;min-height:44px;cursor:pointer;background:var(--plum);color:var(--on)}
+.btn.ghost{background:#232020;color:#fff}
+.btn.acc{background:var(--acc);color:#fff}
+.btn:disabled{opacity:.5;cursor:default}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:14px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
+th{font-size:13px;color:#fff;font-weight:600;background:#111;position:sticky;top:0}
+td.n,th.n{text-align:left;position:sticky;left:0;background:var(--bg);z-index:1;white-space:normal;min-width:170px}
+th.n{background:#111;z-index:2}
+td.f{font-weight:800;text-align:right}
+.cell{width:34px;height:34px;border-radius:8px;border:1px solid var(--line);background:transparent;cursor:pointer;font:700 16px Manrope;color:#fff}
+.cell.on{background:var(--acc);border-color:var(--acc)}
+.chip.f-abs[aria-pressed=true]{background:#a00000;border-color:#a00000;color:#fff}
+.chip.f-ok[aria-pressed=true]{background:#1e5c2e;border-color:#1e5c2e;color:#fff}
+.chip.f-all[aria-pressed=true]{background:#111;border-color:#111;color:#fff}
+tr.m-abs td.n{color:#a00000;font-weight:700}tr.m-ok td.n{color:#1e5c2e;font-weight:700}
+.fnote{font-size:14px;color:var(--mute);margin:-4px 0 10px}
+.grid2{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px}
+@media(max-width:860px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.form{display:grid;gap:12px}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.row>*{flex:1 1 160px}
+label.t{font-size:14px;font-weight:600;color:var(--mute);display:block;margin-bottom:4px}
+.roll{display:grid;gap:6px}
+.roll label{display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;cursor:pointer;min-height:48px;font-weight:500}
+.roll input{width:22px;height:22px;min-height:0;accent-color:#a00000}
+.roll label.on{background:#232020;color:#fff;border-color:var(--acc);font-weight:700}
+.roll label.on small{color:#ddd}
+.roll small{margin-left:auto;color:var(--mute);font-size:13px}
+.info{background:var(--card);border-radius:14px;padding:12px 16px;font-size:15px;margin-bottom:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:8px 14px;min-height:40px;font:600 14px Manrope;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;cursor:pointer;text-align:left;font:inherit;color:inherit}
+.card h3{margin:0 0 2px;font-size:17px}
+.card p{margin:0;color:var(--mute);font-size:14px}
+.meter{height:8px;background:#ecebeb;border-radius:9px;margin:10px 0 6px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--acc)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;font-weight:700;opacity:0;transition:opacity .2s;pointer-events:none;z-index:9}
+.toast.on{opacity:1}
+.note{font-size:13px;color:var(--mute);margin-top:14px}
+.status{background:#fff3ef;color:#8a2a17;border-radius:12px;padding:10px 14px;margin-bottom:14px;font-size:15px}
+:root[data-theme=dark] .status{background:#3a1d17;color:#ffc9bd}
+[hidden]{display:none!important}
+.cell.chg{outline:3px solid #f0a500;outline-offset:1px}
+.savebar{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin:14px 0 4px;padding:14px 16px;border:1px solid var(--line);border-radius:14px}
+.savebar.dirty{border-color:#a00000;background:#fff5f5}
+.savebar p{margin:0;flex:1 1 260px;font-size:15px}.savebar small{display:block;color:var(--mute);font-size:13px;margin-top:2px}
+.sync{border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:18px;background:#fff}
+.sync h3{margin:0 0 6px;font:400 24px/1.1 'Bebas Neue',Oswald,sans-serif;letter-spacing:.02em}
+.sync ul{margin:6px 0 10px;padding-left:20px}.sync li{margin:3px 0}
+.sync .rm{color:#a00000}.sync .add{color:#1e5c2e}
+.sync .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.testbar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;background:#a00000;color:#fff;border-radius:12px;padding:8px 12px;margin-bottom:10px;font-size:14px}
+.testbar.off{background:none;border:1px dashed #555;color:#bdbdbd}
+.testbar span{flex:1 1 220px}.testbar button{background:#fff;color:#111;border:0;border-radius:999px;padding:6px 12px;font:700 13px Manrope;cursor:pointer;min-height:36px}
+.testbar.off button{background:none;color:#fff;border:1px solid #555}
+.who{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;margin-bottom:10px}
+.who span{color:#bdbdbd;font-size:14px}.who b{color:#fff}
+.who button{background:none;border:1px solid #555;color:#fff;border-radius:999px;padding:6px 12px;font:600 13px Manrope;cursor:pointer;min-height:36px}
+.acc-row select{min-height:38px;padding:6px 8px;font-size:14px}.acc-row .btn{min-height:38px;padding:6px 12px;font-size:14px}
+.badge{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700;background:#a00000;color:#fff}
+.badge.ok{background:#232020}
+.who a{color:#fff;font:600 13px Manrope;border:1px solid #555;border-radius:999px;padding:8px 12px;text-decoration:none}
+.gate{max-width:520px;margin:clamp(24px,6vw,64px) auto;padding:28px;border:1px solid var(--line);border-radius:18px;background:#fff}
+.gate h2{font-size:34px}.gate ol{padding-left:20px;margin:10px 0 0}.gate li{margin:6px 0}
+.roles{display:grid;gap:8px}.roles label{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:12px;cursor:pointer;min-height:48px}
+.roles input{width:20px;height:20px;min-height:0;accent-color:#a00000}.roles label:has(input:checked){border-color:#a00000;background:#fff5f5}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<style>
+body.kgm-auth #gate{display:none!important}
+#kgmAuth{max-width:520px;margin:clamp(24px,6vw,64px) auto;padding:28px;border:1px solid #e4e1e1;border-radius:18px;background:#fff;color:#111}
+#kgmAuth h2{font:400 34px/1.1 'Bebas Neue',Oswald,sans-serif;letter-spacing:.02em;margin:0 0 6px}
+#kgmAuth .tabs{display:flex;gap:6px;margin:6px 0 18px}
+#kgmAuth .tabs button{flex:1;min-height:44px;border-radius:10px;border:1px solid #e4e1e1;background:#fff;color:#111;font:700 15px Manrope,sans-serif;cursor:pointer}
+#kgmAuth .tabs button[aria-pressed=true]{background:#a00000;border-color:#a00000;color:#fff}
+#kgmAuth .err{color:#a00000;font-weight:700;min-height:1.2em;margin:4px 0 0}
+#kgmAuth .hint{font-size:13px;color:#666262;margin:6px 0 0}
+</style>
+<script>
+(function(){
+  window.KGM_GAS=true;
+  var KEY='kgm-jeton',mem={};
+  var ls={get:function(){try{return localStorage.getItem(KEY)}catch(e){return mem[KEY]||null}},set:function(v){try{localStorage.setItem(KEY,v)}catch(e){mem[KEY]=v}},del:function(){try{localStorage.removeItem(KEY)}catch(e){}delete mem[KEY]}};
+  function run(fn){var args=[].slice.call(arguments,1);return new Promise(function(ok,ko){var r=google.script.run.withSuccessHandler(ok).withFailureHandler(ko);r[fn].apply(r,args)})}
+  function msg(e){return String(e&&e.message||e||'Erreur').replace(/^Error:\s*/,'').replace(/^Exception:\s*/,'')}
+  var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+
+  /* ---------- base de données (même interface que la version Claude) ---------- */
+  var docs={},seen={},listeners=[],state=null,timer=null;
+  function snapDoc(p){return{id:p.split('/').pop(),exists:p in docs,data:function(){return docs[p]},metadata:{fromCache:false,hasPendingWrites:false}}}
+  function snapColl(l){var ds=Object.keys(docs).filter(function(k){var s=k.split('/');return s.length===2&&s[0]===l.name}).map(snapDoc);
+    if(l.order)ds.sort(function(a,b){var x=a.data()[l.order],y=b.data()[l.order];return x==null?1:y==null?-1:x<y?-1:x>y?1:0});
+    else ds.sort(function(a,b){return a.id<b.id?-1:1});
+    return{docs:ds,size:ds.length,empty:!ds.length,docChanges:function(){return[]},metadata:{fromCache:false,hasPendingWrites:false}}}
+  function sig(l){return l.type==='doc'?JSON.stringify(docs[l.path]===undefined?null:docs[l.path]):JSON.stringify(Object.keys(docs).filter(function(k){return k.indexOf(l.name+'/')===0&&k.split('/').length===2}).sort().map(function(k){return[k,docs[k]]}))}
+  function emit(force){listeners.forEach(function(l){var s=sig(l);if(!force&&l.last===s)return;l.last=s;try{l.cb(l.type==='doc'?snapDoc(l.path):snapColl(l))}catch(e){console.error(e)}})}
+  function charger(){return run('api',ls.get(),'etat').then(function(r){state=r;docs={};r.docs.forEach(function(d){docs[d[0]]=d[1]});emit(false);return r}).catch(function(e){if(msg(e)==='SESSION'){ls.del();try{location.reload()}catch(x){}}throw e})}
+  var pending=null;function bientot(){clearTimeout(pending);pending=setTimeout(function(){charger().catch(function(){})},800)}
+  function ecrire(op,chemin,data){
+    var avant=docs[chemin];
+    if(op==='delete')delete docs[chemin];else if(op==='update'){if(!(chemin in docs))return Promise.reject({code:'invalid_argument',message:'absent'});var o=JSON.parse(JSON.stringify(docs[chemin]));Object.keys(data).forEach(function(k){if(data[k]===null)delete o[k];else o[k]=data[k]});docs[chemin]=o}else docs[chemin]=JSON.parse(JSON.stringify(data));
+    emit(false);
+    return run('api',ls.get(),'ecrire',{op:op,chemin:chemin,data:data}).then(function(){bientot()}).catch(function(e){if(avant===undefined)delete docs[chemin];else docs[chemin]=avant;emit(false);bientot();var m=msg(e);throw{code:m==='REFUS'?'invalid_argument':'unavailable',message:m}})}
+  function docRef(p){return{id:p.split('/').pop(),path:p,
+    get:function(){return Promise.resolve(snapDoc(p))},
+    set:function(d){return ecrire('set',p,d)},update:function(d){return ecrire('update',p,d)},delete:function(){return ecrire('delete',p)},
+    onSnapshot:function(cb){var l={type:'doc',path:p,cb:cb};listeners.push(l);if(state)setTimeout(function(){l.last=sig(l);cb(snapDoc(p))},0);return function(){listeners=listeners.filter(function(x){return x!==l})}},
+    collection:function(n){return coll(p+'/'+n)}}}
+  function coll(name,order){return{path:name,doc:function(id){return docRef(name+'/'+(id||Math.random().toString(36).slice(2)))},
+    orderBy:function(f){return coll(name,f)},where:function(){return coll(name,order)},limit:function(){return coll(name,order)},
+    get:function(){return Promise.resolve(snapColl({name:name,order:order}))},
+    add:function(d){var r=docRef(name+'/'+Math.random().toString(36).slice(2));return r.set(d).then(function(){return r})},
+    onSnapshot:function(cb){var l={type:'coll',name:name,order:order,cb:cb};listeners.push(l);if(state)setTimeout(function(){l.last=sig(l);cb(snapColl(l))},0);return function(){listeners=listeners.filter(function(x){return x!==l})}}}}
+  var DB={doc:docRef,collection:function(n){return coll(n)}};
+  var USER={id:function(){return Promise.resolve(state.uid)},me:function(){return Promise.resolve({name:state.nom})},
+    can:function(){return Promise.resolve(state.peutEcrire)},isOwner:function(){return Promise.resolve(!!state.admin)},canEdit:function(){return Promise.resolve(!!state.admin)},profiles:function(){return Promise.resolve({})}};
+  var MCP={callTool:function(server,tool,input){return run('api',ls.get(),'sheets',{tool:tool,input:input}).then(function(r){return{payload:r,content:[]}}).catch(function(e){var m=msg(e);throw{code:m==='REFUS'?'not_in_manifest':'tool_error',message:m}})}};
+
+  /* ---------- connexion / inscription ---------- */
+  var pret,resoudre;pret=new Promise(function(r){resoudre=r});
+  function demarrer(){return charger().then(function(){document.body.classList.remove('kgm-auth');var b=document.getElementById('kgmAuth');if(b)b.remove();ajouterDeconnexion();
+    timer=setInterval(function(){if(document.visibilityState!=='hidden')charger().catch(function(){})},20000);resoudre()})}
+  function ajouterDeconnexion(){var w=document.querySelector('#who > span:last-child');if(!w||document.getElementById('kgmOut'))return;var b=document.createElement('button');b.type='button';b.id='kgmOut';b.textContent='Se déconnecter';
+    b.onclick=function(){ls.del();clearInterval(timer);try{location.reload()}catch(e){}document.body.innerHTML='<p style="padding:40px;font:16px Manrope,sans-serif">Vous êtes déconnecté. Rechargez la page pour vous reconnecter.</p>'};w.appendChild(b)}
+  function ecran(mode){
+    var box=document.getElementById('kgmAuth');
+    if(!box){box=document.createElement('section');box.id='kgmAuth';var band=document.querySelector('.band');band.insertBefore(box,band.firstChild);document.body.classList.add('kgm-auth')}
+    box.innerHTML='<h2>'+(mode==='in'?'Connexion':'Créer mon compte')+'</h2><div class="tabs"><button type="button" data-m="in" aria-pressed="'+(mode==='in')+'">Se connecter</button><button type="button" data-m="up" aria-pressed="'+(mode==='up')+'">Créer un compte</button></div>'+
+      (mode==='in'?'<form class="form" id="kgmF"><div><label class="t" for="kN">Prénom et nom</label><input id="kN" required autocomplete="name"></div><div><label class="t" for="kC">Code personnel</label><input id="kC" type="password" required autocomplete="current-password"></div><button class="btn acc" id="kGo">Se connecter</button><p class="err" id="kE"></p><p class="hint">Code oublié : demandez à la responsable des groupes de maison.</p></form>'
+      :'<form class="form" id="kgmF"><div><label class="t" for="kN">Prénom et nom</label><input id="kN" required autocomplete="name"></div><div><label class="t">Mon rôle</label><div class="roles" id="kR"><label><input type="radio" name="kr" value="leader" required> Leader d\'un groupe de maison</label><label><input type="radio" name="kr" value="responsable"> Responsable des groupes de maison</label><label><input type="radio" name="kr" value="pasteur"> Pasteur</label></div></div><div id="kGW" hidden><label class="t" for="kG">Mon groupe</label><select id="kG"><option value="">Chargement…</option></select></div><div id="kPW" hidden><label class="t" for="kP" id="kPL">Mot de passe</label><input id="kP" type="password" autocomplete="off"><p class="hint" id="kPH"></p></div><div><label class="t" for="kC">Code personnel (au moins 4 caractères)</label><input id="kC" type="password" required autocomplete="new-password"><p class="hint">Vous l\'utiliserez pour vous reconnecter. Ne le partagez pas.</p></div><div><label class="t" for="kC2">Confirmer le code personnel</label><input id="kC2" type="password" required autocomplete="new-password"></div><button class="btn acc" id="kGo">Créer mon compte</button><p class="err" id="kE"></p></form>');
+    box.querySelector('.tabs').onclick=function(e){var b=e.target.closest('[data-m]');if(b)ecran(b.dataset.m)};
+    var f=box.querySelector('#kgmF'),err=function(t){box.querySelector('#kE').textContent=t};
+    if(mode==='up'){
+      run('groupesPublics').then(function(G){var types=[];G.forEach(function(g){if(types.indexOf(g.type)<0)types.push(g.type)});G.sort(function(a,b){return a.nom.localeCompare(b.nom)});
+        box.querySelector('#kG').innerHTML='<option value="">Choisir mon groupe…</option>'+types.map(function(t){return'<optgroup label="'+esc(t)+'">'+G.filter(function(g){return g.type===t}).map(function(g){return'<option value="'+esc(g.id)+'">'+esc(g.nom)+'</option>'}).join('')+'</optgroup>'}).join('')}).catch(function(e){err(msg(e))});
+      box.querySelector('#kR').onchange=function(){var r=(box.querySelector('#kR input:checked')||{}).value;box.querySelector('#kGW').hidden=r!=='leader';box.querySelector('#kPW').hidden=!r;
+        box.querySelector('#kPL').textContent=r==='leader'?'Mot de passe leader':'Mot de passe Responsable / Pasteur';box.querySelector('#kPH').textContent=r==='leader'?'Donné par la responsable des groupes de maison.':'Réservé à la responsable et aux pasteurs.'};
+    }
+    f.onsubmit=function(e){e.preventDefault();err('');var go=box.querySelector('#kGo');go.disabled=true;var p;
+      if(mode==='in')p=run('connexion',{nom:box.querySelector('#kN').value,code:box.querySelector('#kC').value});
+      else{var r=(box.querySelector('#kR input:checked')||{}).value;if(box.querySelector('#kC').value!==box.querySelector('#kC2').value){err('Les deux codes ne sont pas identiques.');go.disabled=false;return}
+        p=run('inscription',{nom:box.querySelector('#kN').value,role:r,groupe:box.querySelector('#kG').value,motDePasse:box.querySelector('#kP').value,code:box.querySelector('#kC').value})}
+      p.then(function(res){ls.set(res.jeton);return demarrer()}).catch(function(e){err(msg(e));go.disabled=false})};
+  }
+  function init(){if(ls.get())demarrer().catch(function(){ecran('in')});else ecran('in')}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+
+  window.claude={use:function(n){
+    if(n==='db')return pret.then(function(){return DB});
+    if(n==='user')return pret.then(function(){return USER});
+    if(n==='mcp')return pret.then(function(){return MCP});
+    return Promise.resolve(null)}};
+})();
+</script>
+
+</head>
+<body>
+<header>
+  <div class="logo" aria-label="Kerygma Paris"><div class="wm"><b>K</b>ERYGMA<small>PARIS</small></div></div>
+  <h1>Suivi des Groupes de Maison <span id="yearTitle"></span></h1>
+  <div class="testbar" id="testBar" hidden></div>
+  <div class="who" id="who" hidden><span>Connecté : <b id="whoName"></b> · <span id="whoRole"></span></span><span style="display:flex;gap:8px;flex-wrap:wrap"><a id="sheetLink" hidden href="#" target="_blank" rel="noopener">Ouvrir le Google Sheet</a><button type="button" id="editProfile">Modifier mon profil</button></span></div>
+  <nav role="tablist" id="nav" hidden>
+    <button role="tab" data-v="leaders" aria-selected="true">Réunion des leaders</button>
+    <button role="tab" data-v="saisie" aria-selected="false">Saisir ma réunion</button>
+    <button role="tab" data-v="comptes" aria-selected="false" hidden>Comptes et rôles</button>
+  </nav>
+</header>
+
+<div class="band">
+  <div id="status" class="status" hidden></div>
+  <div id="pendingNote" class="status" hidden></div>
+  <section id="sync" class="sync" hidden></section>
+
+  <section id="gate" class="gate">
+    <h2 id="gTitle">Chargement…</h2>
+    <div id="gBody"><p class="sub">Vérification de votre connexion.</p></div>
+  </section>
+
+  <section id="onb" class="gate" hidden>
+    <h2 id="oTitle">Créer mon compte</h2>
+    <p class="sub">Première visite : présentez-vous pour accéder au suivi. Ces informations sont visibles par les responsables.</p>
+    <form class="form" id="onbForm">
+      <div><label class="t" for="oNom">Prénom et nom</label><input id="oNom" required autocomplete="name"></div>
+      <div><label class="t">Mon rôle</label>
+        <div class="roles" id="oRoles">
+          <label><input type="radio" name="role" value="leader" required> Leader d'un groupe de maison</label>
+          <label><input type="radio" name="role" value="responsable"> Responsable des groupes de maison</label>
+          <label><input type="radio" name="role" value="pasteur"> Pasteur</label>
+        </div></div>
+      <div id="oGrpWrap" hidden><label class="t" for="oGrp">Mon groupe</label><select id="oGrp"></select><p class="note" id="oGrpLock" hidden style="margin:6px 0 0">Pour changer de groupe, demandez au responsable des groupes de maison.</p></div>
+      <div id="oRpWrap" hidden><label class="t" for="oRp">Mot de passe Responsable / Pasteur</label><input id="oRp" type="password" autocomplete="off"><p class="note" style="margin:6px 0 0">Ce mot de passe valide tout de suite le rôle Responsable ou Pasteur.</p></div>
+      <div id="oPwWrap"><label class="t" for="oPw">Mot de passe leader</label><input id="oPw" type="password" autocomplete="off"><p class="note" style="margin:6px 0 0">Donné par la responsable des groupes de maison.</p></div>
+      <div class="row"><button class="btn acc" id="oSave">Créer mon compte</button><button type="button" class="btn ghost" id="oCancel" hidden style="flex:0 0 auto">Annuler</button></div>
+      <p class="note" id="oMsg" style="margin:0"></p>
+    </form>
+  </section>
+
+  <div id="app" hidden>
+
+  <section id="v-leaders">
+    <div class="tools" style="justify-content:space-between;margin:0"><h2 style="margin:0">Présence des leaders aux réunions mensuelles</h2><div class="chips" id="years"></div></div>
+    <p class="status" id="archNote" hidden style="margin:10px 0 0"></p>
+    <p class="sub">Espace de la responsable des groupes de maison : touchez une case pour marquer un leader présent ou absent.</p>
+    <div class="kpis" id="kpis"></div>
+    <div class="chart" id="chart"></div>
+    <div class="axis" id="axis"></div>
+    <div class="tools">
+      <input id="q" type="search" placeholder="Chercher un leader" aria-label="Chercher un leader" style="flex:1 1 220px">
+      <div class="chips" id="filters">
+        <button class="chip f-all" data-f="" aria-pressed="true">Tous</button>
+        <button class="chip f-abs" data-f="absent" aria-pressed="false">Absents à la dernière réunion</button>
+        <button class="chip f-abs" data-f="zero" aria-pressed="false">0 présence</button>
+        <button class="chip f-ok" data-f="assidu" aria-pressed="false">Assidus (80 % ou plus)</button>
+      </div>
+      <button class="btn ghost" id="addLeaderBtn">+ Ajouter un leader</button>
+    </div>
+    <form id="addLeader" class="row" hidden style="margin-bottom:12px">
+      <input id="newLeader" placeholder="NOM Prénom" required>
+      <button class="btn" style="flex:0 0 auto">Ajouter</button>
+    </form>
+    <p class="fnote" id="fnote"></p>
+    <div class="scroll"><table id="grid"></table></div>
+    <div class="savebar" id="saveBar" hidden></div>
+  </section>
+
+  <section id="v-saisie" hidden>
+    <div class="grid2">
+      <div>
+        <h2>Feuille d'appel de la réunion</h2>
+        <p class="sub">Pour chaque leader : choisissez votre groupe, la date, puis cochez les présents.</p>
+        <form class="form" id="meet">
+          <div class="row">
+            <div><label class="t" for="grp">Mon groupe</label><select id="grp"></select></div>
+            <div><label class="t" for="date">Date de la réunion</label><input id="date" type="date"></div>
+          </div>
+          <div class="info" id="ginfo"></div>
+          <div>
+            <label class="t">Réunion annulée ?</label>
+            <div class="chips" id="annul">
+              <button type="button" class="chip" data-a="" aria-pressed="true">Non, elle a eu lieu</button>
+              <button type="button" class="chip" data-a="membres" aria-pressed="false">Annulée par les membres</button>
+              <button type="button" class="chip" data-a="leader" aria-pressed="false">Annulée par le leader</button>
+            </div>
+          </div>
+          <div id="rollWrap">
+            <div class="tools" style="justify-content:space-between;margin:0 0 6px">
+              <label class="t" style="margin:0">Présents <span id="cnt"></span></label>
+              <button type="button" class="btn ghost" id="all">Tout cocher</button>
+            </div>
+            <div class="roll" id="roll"></div>
+            <div class="row" style="margin-top:8px">
+              <input id="newMem" placeholder="Ajouter un nouveau membre">
+              <button type="button" class="btn ghost" id="addMem" style="flex:0 0 auto">Ajouter</button>
+            </div>
+          </div>
+          <div><label class="t" for="obs">Observations</label><textarea id="obs" rows="2" placeholder="Sujet, visiteurs, appels passés…"></textarea></div>
+          <div class="row"><button class="btn acc" id="save">Enregistrer la réunion</button><button type="button" class="btn ghost" id="del" hidden style="flex:0 0 auto">Supprimer</button></div>
+        </form>
+      </div>
+      <div>
+        <h2>Historique du groupe</h2>
+        <p class="sub" id="hsub">Les réunions déjà saisies apparaissent ici.</p>
+        <div class="scroll"><table id="hist"></table></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="v-comptes" hidden>
+    <div id="accWrap" hidden>
+    <h2 id="comptes">Comptes et rôles</h2>
+    <p class="sub" id="accSub"></p>
+    <div class="scroll"><table id="acc"></table></div>
+    </div>
+  </section>
+  </div>
+  <p class="note">Version de test · données reprises du Google Sheet « Suivi GdM 2026 » (numéros de téléphone non repris).</p>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+{
+const MLAB=[['01','Janv'],['02','Fév'],['03','Mars'],['04','Avr'],['05','Mai'],['06','Juin'],['09','Sept'],['10','Oct'],['11','Nov'],['12','Déc']];
+const monthsFor=y=>MLAB.map(([m,l])=>[y+'-'+m,l]);
+let MONTHS=monthsFor(2026);
+const yp=l=>effP(l).filter(k=>MONTHS.some(m=>m[0]===k));
+const shownIn=(l,y)=>(!l.retire||y<l.retire)&&(!l.depuis||y>=l.depuis);
+const archived=()=>st.cur&&st.year<st.cur;
+function renderYears(){const ys=new Set([st.cur]);st.leaders.forEach(l=>(l.presences||[]).forEach(k=>ys.add(+k.slice(0,4))));
+  const list=[...ys].filter(Boolean).sort((a,b)=>b-a),el=$('#years');if(!el)return;
+  el.hidden=list.length<2;el.innerHTML=list.map(y=>`<button class="chip f-all" data-y="${y}" aria-pressed="${y===st.year}">${y}${y<st.cur?' · archive':''}</button>`).join('');
+  $('#yearTitle').textContent=st.cur||'';const an=$('#archNote');an.hidden=!archived();if(archived())an.textContent=`Année ${st.year} archivée : consultation uniquement. Les présences ${st.cur} se saisissent sur l'année ${st.cur}.`}
+function setYear(y){st.year=y;MONTHS=monthsFor(y);st.draft={};renderLeaders()}
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const st={cur:2026,year:2026,leaders:[],groupes:[],reunions:[],draft:{},q:'',low:false,type:'Tous',annul:'',checked:new Set(),db:null,ro:false};
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('on'),2200)};
+const status=m=>{const s=$('#status');s.hidden=!m;s.textContent=m||''};
+const chains={};
+const queue=(path,fn)=>{chains[path]=(chains[path]||Promise.resolve()).then(fn).catch(e=>{toast(e&&e.code==='invalid_argument'?"Vous n'avez pas le droit de modifier":"Échec de l'enregistrement");if(e&&e.code==='invalid_argument')st.ro=true});return chains[path]};
+const today=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
+const fdate=s=>{const[y,m,d]=s.split('-');return d+'/'+m};
+
+/* ---------- onglets ---------- */
+function show(v){if(st.acc&&st.acc.role==='leader')v='saisie';if(v==='comptes'&&!ADMIN())v='leaders';document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v));
+  ['leaders','saisie','comptes'].forEach(x=>$('#v-'+x).hidden=x!==v);
+  if(location.hash!=='#'+v)history.replaceState(null,'','#'+v)}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>show(b.dataset.v));
+window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(['leaders','saisie','comptes'].includes(h))show(h)});
+
+/* ---------- leaders ---------- */
+const effP=l=>{const d=st.draft&&st.draft[l.id];if(!d||!d.size)return l.presences||[];const p=new Set(l.presences||[]);d.forEach(k=>p.has(k)?p.delete(k):p.add(k));return[...p].sort()};
+const draftCount=()=>Object.values(st.draft||{}).reduce((a,d)=>a+d.size,0);
+function renderLeaders(){
+  const L=st.leaders.filter(l=>shownIn(l,st.year)),n=L.length;renderYears();
+  const per=MONTHS.map(([k])=>L.filter(l=>yp(l).includes(k)).length);
+  const done=MONTHS.map(([k],i)=>per[i]>0?i:-1).filter(i=>i>=0);
+  const last=done.length?done[done.length-1]:-1;
+  const avg=done.length?Math.round(done.reduce((a,i)=>a+per[i],0)/done.length):0;
+  const never=L.filter(l=>!yp(l).length).length;
+  $('#kpis').innerHTML=n?`
+    <div class="kpi"><b>${last>=0?per[last]:0} / ${n}</b><span>présents en ${last>=0?MONTHS[last][1].toLowerCase():'—'}</span></div>
+    <div class="kpi"><b>${avg}</b><span>leaders en moyenne par réunion</span></div>
+    <div class="kpi"><b>${n?Math.round(avg/n*100):0} %</b><span>taux de présence moyen</span></div>
+    <div class="kpi"><b>${never}</b><span>jamais venus cette année</span></div>`:'';
+  const max=Math.max(n,1);
+  $('#chart').innerHTML=per.map(p=>`<div class="col"><em>${p||''}</em><i style="height:${p/max*100}%"></i></div>`).join('');
+  $('#axis').innerHTML=MONTHS.map(m=>`<span>${m[1]}</span>`).join('');
+  const q=st.q.toLowerCase();
+  const lastK=last>=0?MONTHS[last][0]:null,held=done.length;
+  const test={absent:l=>!!lastK&&!yp(l).includes(lastK),zero:l=>!yp(l).length,assidu:l=>held>0&&yp(l).length/held>=0.8};
+  const cnt=k=>L.filter(test[k]).length;
+  document.querySelectorAll('#filters .chip').forEach(c=>{const f=c.dataset.f;c.setAttribute('aria-pressed',f===(st.f||''));});
+  const mark=st.f==='assidu'?'m-ok':st.f?'m-abs':'';
+  $('#fnote').textContent=st.f==='absent'?`Leaders absents à la réunion de ${MONTHS[last]?MONTHS[last][1].toLowerCase():'—'}.`:st.f==='zero'?'Leaders venus à aucune réunion cette année.':st.f==='assidu'?`Présents à au moins 80 % des ${held} réunions tenues (soit ${Math.ceil(held*0.8)} ou plus).`:'';
+  const rows=L.filter(l=>l.nom.toLowerCase().includes(q)&&(!st.f||test[st.f](l)));
+  $('#grid').innerHTML=`<thead><tr><th class="n">Leader</th>${MONTHS.map(m=>`<th>${m[1]}</th>`).join('')}<th>Total</th></tr></thead><tbody>`+
+    rows.map(l=>{const p=yp(l),dr=st.draft[l.id]||new Set();return `<tr class="${mark}"><td class="n">${esc(l.nom)}</td>${MONTHS.map(([k,lab])=>`<td><button ${archived()?'disabled ':''}class="cell ${p.includes(k)?'on':''}${dr.has(k)?' chg':''}" data-l="${esc(l.id)}" data-m="${k}" aria-pressed="${p.includes(k)}" aria-label="${esc(l.nom)} ${lab}">${p.includes(k)?'✓':''}</button></td>`).join('')}<td class="f">${p.length}</td></tr>`}).join('')+
+    (rows.length?'':`<tr><td colspan="12" style="padding:18px;color:var(--mute)">${n?'Aucun leader ne correspond.':'Chargement des leaders…'}</td></tr>`)+'</tbody>';
+  renderSaveBar();
+}
+$('#grid').addEventListener('click',e=>{const b=e.target.closest('.cell');if(!b||!st.db)return;
+  if(st.me&&st.me.role==='leader'){toast('Réservé aux responsables et au pasteur');return}
+  if(archived()){toast('Année '+st.year+' archivée : lecture seule');return}
+  const l=st.leaders.find(x=>x.id===b.dataset.l);if(!l)return;
+  st.draft=st.draft||{};const d=st.draft[l.id]||(st.draft[l.id]=new Set());d.has(b.dataset.m)?d.delete(b.dataset.m):d.add(b.dataset.m);if(!d.size)delete st.draft[l.id];
+  renderLeaders()});
+function renderSaveBar(){const el=$('#saveBar');if(!el)return;const n=draftCount(),can=!!(st.acc&&st.acc.role!=='leader')&&!archived();el.hidden=!can;if(!can)return;
+  const P=st.pres||{},when=x=>x?new Date(x).toLocaleString('fr-FR',{dateStyle:'short',timeStyle:'short'}):'';
+  const sheetTxt=P.pending?`Google Sheet : <b>mise à jour en attente</b> (présences enregistrées le ${when(P.maj)}${P.par?' par '+esc(P.par):''}).`:P.envoye?`Google Sheet : à jour (envoyé le ${when(P.envoye)}).`:'Google Sheet : à jour.';
+  el.className='savebar'+(n?' dirty':'');
+  el.innerHTML=n?`<p><b>${n} modification${n>1?'s':''} non enregistrée${n>1?'s':''}</b><small>Les cases entourées en orange seront enregistrées dans l'application puis reportées dans le Google Sheet.</small></p><button class="btn ghost" type="button" data-p="cancel" style="flex:0 0 auto">Annuler</button><button class="btn acc" type="button" data-p="save" style="flex:0 0 auto">Enregistrer les présences</button>`
+    :`<p>Cochez les présences puis enregistrez.<small>${sheetTxt}</small></p>${st.realOwner&&!st.test&&P.pending?'<button class="btn acc" type="button" data-p="push" style="flex:0 0 auto">Envoyer au Google Sheet</button>':''}<button class="btn acc" type="button" disabled style="flex:0 0 auto">Enregistrer les présences</button>`}
+async function pushPresencesToSheet(){
+  if(!SHEET)throw{code:'tool_error',message:'aucun Google Sheet n’est relié à l’application (config/sheet).'};
+  if(!st.mcp){try{st.mcp=await window.claude.use('mcp')}catch(e){st.mcp=null}}
+  if(!st.mcp)throw{code:'server_not_connected'};
+  const call=(tool,input)=>st.mcp.callTool(GS,tool,input,{cache:false});
+  const names=(pay(await call('get_values',{spreadsheetId:SHEET,range:"'Responsables GdM'!A3:B80"})).values)||[];
+  const byId={};st.leaders.forEach(l=>byId[l.id]=l);const used=new Set();let last=-1;
+  const CM=monthsFor(st.cur);const vals=names.map((r,i)=>{const l=byId[slugify(cell(r,1))];if(!l)return CM.map(()=>null);used.add(l.id);last=i;return CM.map(([k])=>(l.presences||[]).includes(k)?'x':'')});
+  if(last<0)throw{code:'tool_error',message:"aucun leader de l'application n'a été trouvé dans « Responsables GdM »."};
+  await call('update_values',{spreadsheetId:SHEET,range:`'Responsables GdM'!C3:L${3+last}`,values:vals.slice(0,last+1)});
+  const missing=st.leaders.filter(l=>shownIn(l,st.cur)&&!used.has(l.id)).map(l=>l.nom);
+  await st.db.doc('app/presences').set({pending:false,maj:(st.pres&&st.pres.maj)||'',par:(st.pres&&st.pres.par)||'',envoye:new Date().toISOString(),manquants:missing});
+  return missing}
+async function savePresences(btn){const ids=Object.keys(st.draft||{});if(!ids.length||!st.db)return;btn.disabled=true;btn.textContent='Enregistrement…';let fail=0;
+  for(const id of ids){const l=st.leaders.find(x=>x.id===id);if(!l)continue;const next=effP(l);
+    try{await st.db.doc('leaders/'+id).update({presences:next});l.presences=next;delete st.draft[id]}catch(e){fail++}}
+  if(fail){toast(fail+' enregistrement(s) en échec, réessayez');renderLeaders();return}
+  {const P={pending:true,maj:new Date().toISOString(),par:st.me?st.me.nom:'',envoye:(st.pres&&st.pres.envoye)||''};try{await st.db.doc('app/presences').set(P);st.pres=P}catch(e){}}
+  renderLeaders();
+  if(window.KGM_GAS||st.realOwner&&!st.test){try{const miss=await pushPresencesToSheet();toast('Présences enregistrées et Google Sheet mis à jour ✓'+(miss.length?` (${miss.length} leader(s) absents du Sheet)`:''))}catch(e){toast('Présences enregistrées. Google Sheet : '+mcpMsg(e))}}
+  else toast('Présences enregistrées ✓ Le Google Sheet sera mis à jour.')}
+$('#saveBar').addEventListener('click',async e=>{const b=e.target.closest('[data-p]');if(!b)return;const a=b.dataset.p;
+  if(a==='cancel'){st.draft={};renderLeaders()}
+  else if(a==='save')savePresences(b);
+  else if(a==='push'){b.disabled=true;b.textContent='Envoi…';try{const miss=await pushPresencesToSheet();toast('Google Sheet mis à jour ✓'+(miss.length?` (${miss.length} leader(s) absents du Sheet)`:''))}catch(err){toast(mcpMsg(err));renderSaveBar()}}});
+$('#q').oninput=e=>{st.q=e.target.value;renderLeaders()};
+$('#years').onclick=e=>{const c=e.target.closest('[data-y]');if(c)setYear(+c.dataset.y)};
+$('#filters').onclick=e=>{const c=e.target.closest('.chip');if(!c)return;st.f=c.dataset.f;renderLeaders()};
+$('#addLeaderBtn').onclick=()=>{$('#addLeader').hidden=!$('#addLeader').hidden;$('#newLeader').focus()};
+$('#addLeader').onsubmit=async e=>{e.preventDefault();const nom=$('#newLeader').value.trim();if(!nom||!st.db)return;
+  const id=nom.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||('l'+Date.now());
+  await queue('leaders/'+id,()=>st.db.doc('leaders/'+id).set({nom,ordre:st.leaders.length+1,presences:[],depuis:st.cur}));
+  $('#newLeader').value='';$('#addLeader').hidden=true;toast('Leader ajouté')};
+
+/* ---------- saisie ---------- */
+const curG=()=>st.groupes.find(g=>g.id===$('#grp').value);
+const curR=()=>{const g=curG();return g&&st.reunions.find(r=>r.id===g.id+'_'+$('#date').value)};
+function visGroups(){return st.acc&&st.acc.role==='leader'?st.groupes.filter(g=>g.id===st.acc.groupe):st.groupes}
+function fillSelect(){const sel=$('#grp'),G=visGroups(),keep=st.acc&&st.acc.role==='leader'?st.acc.groupe:(sel.value||store.get('kgm-grp'));
+  const types=[...new Set(G.map(g=>g.type))];
+  sel.innerHTML=G.length?types.map(t=>`<optgroup label="${esc(t)}">${G.filter(g=>g.type===t).map(g=>`<option value="${esc(g.id)}">${esc(g.nom)}</option>`).join('')}</optgroup>`).join(''):'<option>Chargement…</option>';
+  if(keep&&G.some(g=>g.id===keep))sel.value=keep;
+  const lock=!!(st.acc&&st.acc.role==='leader');sel.disabled=lock;sel.parentElement.hidden=lock}
+function loadMeeting(){const r=curR();
+  st.checked=new Set(r?r.presents||[]:[]);st.annul=r?r.annulee||'':'';$('#obs').value=r?r.note||'':'';
+  $('#del').hidden=!r;$('#save').textContent=r?'Mettre à jour la réunion':'Enregistrer la réunion';renderSaisie()}
+function renderSaisie(){const g=curG();
+  if(!g){$('#ginfo').textContent='Aucun groupe pour l’instant.';$('#roll').innerHTML='';$('#hist').innerHTML='';return}
+  $('#ginfo').innerHTML=`<b>${esc(g.nom)}</b> · ${esc(g.type)}${g.lieu?' · '+esc(g.lieu):''}${g.jour?' · '+esc(g.jour):''}${g.suivi?'<br><span style="color:var(--mute)">Suivi : '+esc(g.suivi)+'</span>':''}`;
+  document.querySelectorAll('#annul .chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.a===st.annul));
+  $('#rollWrap').hidden=!!st.annul;
+  const R=st.reunions.filter(r=>r.groupe===g.id&&!r.annulee);
+  $('#roll').innerHTML=(g.membres||[]).map((m,i)=>{const on=st.checked.has(m),c=R.filter(r=>(r.presents||[]).includes(m)).length;
+    return `<label class="${on?'on':''}"><input type="checkbox" data-m="${esc(m)}" ${on?'checked':''}>${esc(m)}${i===0&&g.type==='Groupe de maison'?' <small>leader</small>':`<small>${c}/${R.length}</small>`}</label>`}).join('');
+  $('#cnt').textContent=`· ${st.checked.size} / ${(g.membres||[]).length}`;
+  renderHist(g)}
+function renderHist(g){
+  const R=st.reunions.filter(r=>r.groupe===g.id).sort((a,b)=>b.date.localeCompare(a.date)).slice(0,12);
+  const tenues=R.filter(r=>!r.annulee);
+  $('#hsub').textContent=R.length?`${tenues.length} réunion${tenues.length>1?'s':''} tenue${tenues.length>1?'s':''}, ${R.length-tenues.length} annulée${R.length-tenues.length>1?'s':''} (12 dernières affichées).`:'Aucune réunion saisie pour ce groupe. La première apparaîtra ici.';
+  if(!R.length){$('#hist').innerHTML='';return}
+  $('#hist').innerHTML=`<thead><tr><th class="n">Membre</th>${R.map(r=>`<th title="${esc(r.note||'')}">${fdate(r.date)}</th>`).join('')}</tr></thead><tbody>`+
+    (g.membres||[]).map(m=>`<tr><td class="n">${esc(m)}</td>${R.map(r=>`<td>${r.annulee?'<span style="color:var(--mute)">–</span>':(r.presents||[]).includes(m)?'<b style="color:var(--ok)">✓</b>':''}</td>`).join('')}</tr>`).join('')+
+    `<tr><td class="n"><b>Présents</b></td>${R.map(r=>`<td><b>${r.annulee?'Annulée':(r.presents||[]).length}</b></td>`).join('')}</tr></tbody>`}
+$('#grp').onchange=()=>{store.set('kgm-grp',$('#grp').value);loadMeeting()};
+$('#date').onchange=loadMeeting;
+$('#roll').addEventListener('change',e=>{const m=e.target.dataset.m;if(m==null)return;e.target.checked?st.checked.add(m):st.checked.delete(m);renderSaisie()});
+$('#all').onclick=()=>{const g=curG();if(!g)return;const full=st.checked.size===(g.membres||[]).length;st.checked=new Set(full?[]:g.membres);renderSaisie()};
+$('#annul').onclick=e=>{const c=e.target.closest('.chip');if(!c)return;st.annul=c.dataset.a;renderSaisie()};
+$('#addMem').onclick=()=>{const g=curG(),v=$('#newMem').value.trim();if(!g||!v||!st.db)return;
+  if((g.membres||[]).includes(v)){toast('Ce membre est déjà dans la liste');return}
+  const next=[...(g.membres||[]),v];g.membres=next;st.checked.add(v);$('#newMem').value='';renderSaisie();
+  queue('groupes/'+g.id,()=>st.db.doc('groupes/'+g.id).update({membres:next})).then(()=>toast('Membre ajouté'))};
+$('#newMem').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('#addMem').click()}};
+$('#meet').onsubmit=e=>{e.preventDefault();const g=curG(),d=$('#date').value;if(!g||!d||!st.db){toast('Choisissez un groupe et une date');return}
+  const id=g.id+'_'+d,body={groupe:g.id,date:d,presents:st.annul?[]:(g.membres||[]).filter(m=>st.checked.has(m)),annulee:st.annul,note:$('#obs').value.trim(),maj:new Date().toISOString()};
+  queue('reunions/'+id,()=>st.db.doc('reunions/'+id).set(body)).then(()=>{if(!st.ro)toast(st.annul?'Annulation enregistrée':'Réunion enregistrée ✓')})};
+$('#del').onclick=()=>{const r=curR();if(!r||!st.db)return;
+  if($('#del').dataset.sure!=='1'){$('#del').dataset.sure='1';$('#del').textContent='Confirmer ?';setTimeout(()=>{$('#del').dataset.sure='';$('#del').textContent='Supprimer'},3000);return}
+  $('#del').dataset.sure='';$('#del').textContent='Supprimer';queue('reunions/'+r.id,()=>st.db.doc('reunions/'+r.id).delete()).then(()=>toast('Réunion supprimée'))};
+
+/* ---------- vue groupes ---------- */
+
+/* ---------- comptes ---------- */
+const ROLES={leader:'Leader',responsable:'Responsable des GdM',pasteur:'Pasteur'};
+const FULL=r=>r==='responsable'||r==='pasteur';
+const ADMIN=()=>!!(st.acc&&(st.acc.owner||st.acc.role==='responsable'));
+const gate=(title,html)=>{$('#gTitle').textContent=title;$('#gBody').innerHTML=html;$('#gate').hidden=false;$('#onb').hidden=true;$('#app').hidden=true;$('#nav').hidden=true};
+/* Rôle effectif : la validation d'un responsable prime ; un leader est actif d'office ; responsable / pasteur attendent la validation. */
+const sha=async t=>{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')};
+const keyOk=p=>!!(p&&FULL(p.role)&&p.cle&&st.keys[p.id]&&p.cle===st.keys[p.id]);
+async function computeKeys(){if(!st.cfg||!st.cfg.role)return;for(const p of st.profils){if(!st.keys[p.id])st.keys[p.id]=await sha(p.id+':'+st.cfg.role)}
+  if(!st.keys[st.uid])st.keys[st.uid]=await sha(st.uid+':'+st.cfg.role);renderAcc();renderPending();if(st.me&&$('#onb').hidden){st.forceApply=true;applyAccess()}}
+function access(){const m=st.me;if(!m)return null;const v=st.vals[st.uid];
+  if(st.owner)return{role:FULL(m.role)?m.role:'responsable',groupe:m.groupe,owner:true};
+  if(v)return v.role==='bloque'?{role:'bloque'}:{role:v.role,groupe:v.role==='leader'?(v.groupe||m.groupe):''};
+  if(m.role==='leader')return{role:'leader',groupe:m.groupe};
+  if(keyOk({...m,id:st.uid}))return{role:m.role};
+  return{role:'attente',demande:m.role}}
+function needRolePw(){const r=document.querySelector('#oRoles input:checked')?.value,m=st.me;if(!FULL(r))return false;
+  if(st.owner)return false;if(m&&m.role===r&&(keyOk({...m,id:st.uid})||(st.vals[st.uid]&&st.vals[st.uid].role===r)))return false;return true}
+function syncOnbFields(){const r=document.querySelector('#oRoles input:checked')?.value;$('#oGrpWrap').hidden=r!=='leader';$('#oRpWrap').hidden=!needRolePw();$('#oPwWrap').hidden=st.editing||st.owner||FULL(r)||!r}
+function fillOnbGroups(){const sel=$('#oGrp'),keep=sel.value||(st.me&&st.me.groupe)||'';
+  sel.innerHTML='<option value="">Choisir mon groupe…</option>'+st.groupes.map(g=>`<option value="${esc(g.id)}">${esc(g.nom)} · ${esc(g.type)}</option>`).join('');sel.value=keep}
+function openOnb(edit){fillOnbGroups();$('#gate').hidden=true;$('#app').hidden=true;$('#nav').hidden=true;$('#onb').hidden=false;
+  $('#oTitle').textContent=edit?'Modifier mon profil':'Créer mon compte';$('#oSave').textContent=edit?'Enregistrer':'Créer mon compte';$('#oCancel').hidden=!edit;$('#oMsg').textContent='';
+  const m=st.me||{};$('#oNom').value=m.nom||st.defName||'';document.querySelectorAll('#oRoles input').forEach(r=>r.checked=r.value===m.role);$('#oGrpWrap').hidden=m.role!=='leader';
+  const lock=!!(edit&&m.groupe&&st.acc&&st.acc.role==='leader');$('#oGrp').disabled=lock;$('#oGrpLock').hidden=!lock;
+  st.editing=!!edit;$('#oPw').value='';$('#oRp').value='';syncOnbFields()}
+$('#oRoles').onchange=syncOnbFields;
+$('#oCancel').onclick=()=>{st.forceApply=true;applyAccess()};
+$('#editProfile').onclick=()=>openOnb(true);
+$('#onbForm').onsubmit=async e=>{e.preventDefault();const role=document.querySelector('#oRoles input:checked')?.value,nom=$('#oNom').value.trim();
+  let groupe=role==='leader'?$('#oGrp').value:'';if($('#oGrp').disabled&&st.me)groupe=st.me.groupe;
+  if(!nom||!role)return;if(role==='leader'&&!groupe){$('#oMsg').textContent='Choisissez votre groupe.';return}
+  if(!st.cfg){$('#oMsg').textContent='Chargement en cours, réessayez dans un instant.';return}
+  if(!st.editing&&!st.owner&&!FULL(role)&&await sha('kgm:'+$('#oPw').value.trim().toLowerCase())!==st.cfg.inscription){$('#oMsg').textContent='Mot de passe leader incorrect.';$('#oPw').focus();return}
+  let cle=st.me&&st.me.role===role&&st.me.cle||'';
+  if(needRolePw()){if(await sha('kgm:'+$('#oRp').value.trim().toLowerCase())!==st.cfg.role){$('#oMsg').textContent='Mot de passe Responsable / Pasteur incorrect.';$('#oRp').focus();return}cle=await sha(st.uid+':'+st.cfg.role);st.keys[st.uid]=cle}
+  if(!FULL(role))cle='';
+  $('#oSave').disabled=true;
+  try{await st.db.doc('profils/'+st.uid).set({nom,role,groupe,cle,cree:(st.me&&st.me.cree)||new Date().toISOString(),maj:new Date().toISOString()});
+    st.forceApply=true;applyAccess();toast('Compte enregistré')}
+  catch(err){$('#oMsg').textContent=err&&err.code==='invalid_argument'?"Votre accès ne permet pas encore d'écrire : demandez à l'administrateur de vous inviter sur cette page.":"L'enregistrement a échoué, réessayez."}
+  finally{$('#oSave').disabled=false}};
+function applyAccess(){if(!st.me||!st.valsLoaded||!st.cfgLoaded)return;
+  if(!$('#onb').hidden&&!st.forceApply)return;st.forceApply=false;
+  const a=access(),prev=st.acc&&st.acc.role;st.acc=a;
+  $('#who').hidden=false;$('#whoName').textContent=st.me.nom;
+  $('#whoRole').textContent=a.role==='attente'?ROLES[a.demande]+' (en attente)':a.role==='bloque'?'accès retiré':(ROLES[a.role]||'')+(a.owner?' · administrateur':'');
+  $('#sheetLink').hidden=!FULL(a.role);
+  if(a.role==='bloque'){gate('Accès retiré',`<p class="sub">Votre accès au suivi a été retiré par un responsable. Contactez le responsable des groupes de maison si c'est une erreur.</p>`);return}
+  if(a.role==='attente'){gate('Compte en attente de validation',`<p class="sub">Merci ${esc(st.me.nom)} ! Vous avez demandé le rôle <b>${esc(ROLES[a.demande])}</b>.</p><p>La responsable des groupes de maison doit valider ce rôle. Cette page s'ouvrira automatiquement dès que ce sera fait.</p><p class="note">Vous êtes leader d'un groupe ? Utilisez « Modifier mon profil » pour choisir ce rôle.</p>`);return}
+  if(a.role==='leader'&&!st.groupes.some(g=>g.id===a.groupe)&&st.groupes.length){gate('Groupe introuvable',`<p class="sub">Votre groupe n'existe plus dans la liste. Utilisez « Modifier mon profil » ou contactez le responsable.</p>`);return}
+  $('#gate').hidden=true;$('#onb').hidden=true;$('#app').hidden=false;
+  const leader=a.role==='leader';
+  document.querySelectorAll('nav button').forEach(b=>b.hidden=b.dataset.v==='comptes'?!ADMIN():leader&&b.dataset.v!=='saisie');$('#nav').hidden=false;
+  document.querySelector('#v-saisie h2').textContent=leader?'Feuille d’appel de mon groupe':'Feuille d\'appel de la réunion';
+  const oldG=$('#grp').value;fillSelect();
+  if(leader){$('#grp').value=a.groupe;show('saisie');if(!st.entered||prev!=='leader'||oldG!==a.groupe)loadMeeting()}
+  else if(!st.entered||prev==='leader'||prev==='attente'){const h=location.hash.slice(1);show(['leaders','saisie','comptes'].includes(h)?h:'leaders');loadMeeting()}
+  st.entered=true;renderAcc();renderPending();renderSaveBar()}
+const isPend=p=>!st.vals[p.id]&&p.role!=='leader'&&!(st.owner&&p.id===st.uid)&&!keyOk(p);
+function renderPending(){const n=ADMIN()?st.profils.filter(p=>isPend(p)).length:0;
+  const el=$('#pendingNote');el.hidden=!n;if(n)el.innerHTML=`${n} compte${n>1?'s':''} attend${n>1?'ent':''} votre validation. <a href="#comptes" id="goAcc" style="color:inherit;font-weight:700">Voir les comptes</a>`}
+document.addEventListener('click',e=>{if(e.target.id==='goAcc'){e.preventDefault();show('comptes')}});
+function renderAcc(){$('#accWrap').hidden=!ADMIN();if(!ADMIN()){$('#acc').innerHTML='';return}
+  const P=st.profils,gopt=sel=>'<option value="">—</option>'+st.groupes.map(g=>`<option value="${esc(g.id)}"${g.id===sel?' selected':''}>${esc(g.nom)}</option>`).join('');
+  const pend=P.filter(p=>isPend(p)).length;
+  $('#accSub').textContent=`${P.length} compte${P.length>1?'s':''}${pend?' · '+pend+' en attente de validation':''}. Visible uniquement par la responsable des groupes de maison et l'administrateur. Choisissez le rôle et le groupe, puis « Valider ».`;
+  $('#acc').innerHTML='<thead><tr><th class="n">Nom</th><th>Demande</th><th>Statut</th><th>Rôle accordé</th><th>Groupe</th><th></th></tr></thead><tbody>'+
+  P.map(p=>{const v=st.vals[p.id],me=p.id===st.uid,eff=v?v.role:(p.role==='leader'?'leader':''),grp=v&&v.groupe!=null&&v.role==='leader'?v.groupe:p.groupe;
+    const statut=st.owner&&me?'<span class="badge ok">Administrateur</span>':v?(v.role==='bloque'?'<span class="badge">Retiré</span>':'<span class="badge ok">Validé</span>'):(p.role==='leader'||keyOk(p)?'<span class="badge ok">Actif</span>':'<span class="badge">En attente</span>');
+    return `<tr class="acc-row" data-id="${esc(p.id)}"><td class="n">${esc(p.nom)}${me?' <small>(vous)</small>':''}</td><td>${esc(ROLES[p.role]||'')}</td><td>${statut}</td>
+    <td><select data-f="role"${me?' disabled':''}>${['leader','responsable','pasteur','bloque'].map(r=>`<option value="${r}"${r===(eff||p.role)?' selected':''}>${r==='bloque'?'Accès retiré':ROLES[r]}</option>`).join('')}</select></td>
+    <td><select data-f="groupe"${me?' disabled':''}>${gopt(grp)}</select></td>
+    <td>${me?'':`<button class="btn acc" data-a="val">Valider</button>`}</td></tr>`}).join('')+'</tbody>'}
+$('#acc').addEventListener('click',async e=>{const b=e.target.closest('[data-a=val]');if(!b||!ADMIN())return;const tr=b.closest('tr'),id=tr.dataset.id;
+  const role=tr.querySelector('[data-f=role]').value,groupe=tr.querySelector('[data-f=groupe]').value;
+  if(role==='leader'&&!groupe){toast('Choisissez un groupe pour ce leader');return}
+  b.disabled=true;try{await st.db.doc('validations/'+id).set({role,groupe:role==='leader'?groupe:'',par:st.me.nom,at:new Date().toISOString()});toast('Rôle enregistré')}
+  catch(err){toast(err&&err.code==='invalid_argument'?"Votre accès sur la page ne permet pas de valider (niveau « Éditeur » requis)":"Échec, réessayez")}finally{b.disabled=false}});
+
+/* ---------- mode test (administrateur uniquement) ---------- */
+function renderTestBar(){const b=$('#testBar');b.hidden=!st.realOwner;if(!st.realOwner)return;b.className='testbar'+(st.test?'':' off');
+  b.innerHTML=st.test?`<span><b>Mode test</b> : vos droits d'administrateur sont désactivés, vous voyez l'application comme un compte normal.</span><button type="button" data-t="reset">Recommencer l'inscription</button><button type="button" data-t="off">Quitter le mode test</button>`
+    :`<span>Administrateur</span><button type="button" data-t="sync">Mettre à jour depuis le Google Sheet</button><button type="button" data-t="on">Passer en mode test (compte normal)</button>`}
+function setTest(on){store.set('kgm-test',on?'1':'');st.test=on;st.owner=st.realOwner&&!on;st.entered=false;renderTestBar();renderAcc();renderPending();
+  if(!st.me)openOnb(false);else{st.forceApply=true;applyAccess()}}
+$('#testBar').onclick=async e=>{const t=e.target.dataset&&e.target.dataset.t;if(!t)return;
+  if(t==='sync'){syncPreview();return}
+  if(t==='on')setTest(true);else if(t==='off')setTest(false);
+  else if(t==='reset'){if(e.target.dataset.sure!=='1'){e.target.dataset.sure='1';e.target.textContent='Confirmer : supprimer mon profil ?';setTimeout(()=>{if(e.target.isConnected){e.target.dataset.sure='';e.target.textContent="Recommencer l'inscription"}},4000);return}
+    try{await st.db.doc('validations/'+st.uid).delete();await st.db.doc('profils/'+st.uid).delete();st.me=null;st.acc=null;$('#who').hidden=true;openOnb(false);toast('Profil supprimé : refaites l’inscription')}catch(err){toast('Échec, réessayez')}}};
+
+/* ---------- mise à jour depuis le Google Sheet (administrateur) ---------- */
+let SHEET='';const GS='Google Sheets';
+const slugify=x=>String(x||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,60);
+const pay=r=>{let p=r&&r.payload;if(typeof p==='string'){try{p=JSON.parse(p)}catch(e){}}return p&&p.content&&p.content.sheets?p.content:p||{}};
+const cell=(r,i)=>String((r&&r[i])||'').trim();
+const mcpMsg=e=>({needs_reauth:'Reconnectez Google Sheets dans claude.ai → Paramètres → Connecteurs.',server_not_connected:'Ajoutez le connecteur Google Sheets dans claude.ai → Paramètres → Connecteurs.',selection_required:'Choisissez le compte Google Sheets à utiliser dans la fenêtre proposée, puis réessayez.',not_in_manifest:"L'accès à Google Sheets a été refusé pour cette page.",approval_required:"Autorisez l'accès à Google Sheets quand Claude le demande, puis réessayez.",server_unavailable:'Google Sheets ne répond pas pour le moment, réessayez dans un instant.',tool_error:'Google Sheets a renvoyé une erreur : '+(e&&e.message||'')}[e&&e.code]||'La lecture du Google Sheet a échoué ('+(e&&e.code||'erreur')+').');
+function syncBox(html){const b=$('#sync');b.hidden=!html;b.innerHTML=html||'';if(html&&b.scrollIntoView)b.scrollIntoView({block:'nearest'})}
+function parseLeaders(rows){const out=[];for(const r of rows.slice(2)){const nom=cell(r,1);if(!nom){if(out.length)break;continue}
+  if(!/^\d+$/.test(cell(r,0))&&out.length)break;out.push({id:slugify(nom),nom,ordre:out.length+1,presences:monthsFor(st.cur).filter((m,k)=>cell(r,2+k).toLowerCase()==='x').map(m=>m[0])})}return out}
+function parseGroup(rows){const mem=[],sup=[];let num=false;
+  for(const r of rows.slice(4)){const a=cell(r,0),b=cell(r,1);if(b==='Observations')break;
+    if(!b){if(/^\d+$/.test(a))num=true;continue}
+    if(/^(pastor|ancian)/i.test(b)){sup.push(b.toLowerCase().replace(/(^|\s)\S/g,c=>c.toUpperCase()));continue}
+    if(/^\d+$/.test(a)){num=true;mem.push(b)}else if(!num)mem.push(b)}
+  return{membres:mem,suivi:sup.join(' / ')}}
+function parseYouth(title,rows){const out=[];for(let i=0;i<rows.length;i++){if(cell(rows[i],2)==='S'){const lead=cell(rows[i+1],1),mm=[];let j=i+2;
+  while(j<rows.length&&(cell(rows[j],0)||cell(rows[j],1))){if(cell(rows[j],1))mm.push(cell(rows[j],1));j++}
+  if(lead)out.push({id:slugify(title.slice(8)+'-'+lead),nom:'Cellule '+lead,type:title.endsWith('F')?'Jeunes filles':'Jeunes garçons',membres:[lead,...mm]});i=j}}return out}
+const diffList=(a,b)=>({add:b.filter(x=>!a.includes(x)),rem:a.filter(x=>!b.includes(x))});
+async function syncPreview(){
+  if(!st.realOwner)return;
+  if(!SHEET){syncBox(`<h3>Mise à jour depuis le Google Sheet</h3><p>Aucun Google Sheet n'est relié à l'application.</p><div class="acts"><button class="btn ghost" data-s="close">Fermer</button></div>`);return}
+  if(!st.mcp){try{st.mcp=await window.claude.use('mcp')}catch(e){st.mcp=null}}
+  if(!st.mcp){syncBox(`<h3>Mise à jour depuis le Google Sheet</h3><p>L'accès à Google Sheets n'est pas disponible ici. Ouvrez l'application sur claude.ai avec le connecteur Google Sheets ajouté.</p><div class="acts"><button class="btn ghost" data-s="close">Fermer</button></div>`);return}
+  syncBox(`<h3>Mise à jour depuis le Google Sheet</h3><p>Lecture du Google Sheet…</p>`);
+  try{
+    const call=(tool,input)=>st.mcp.callTool(GS,tool,input,{cache:false});
+    const meta=pay(await call('get_spreadsheet',{spreadsheetId:SHEET,fields:['sheets.properties.title']}));
+    const titles=(meta.sheets||[]).map(x=>x.properties.title).filter(t=>t!=='Responsables GdM'&&!/^App/.test(t));
+    const rec=pay(await call('get_values',{spreadsheetId:SHEET,range:"'Responsables GdM'!A1:N80"})).values||[];
+    const data=pay(await call('get_spreadsheet',{spreadsheetId:SHEET,includeGridData:true,ranges:titles.map(t=>`'${t.replace(/'/g,"''")}'!A1:C80`),fields:['sheets.properties.title','sheets.data.rowData.values.formattedValue']}));
+    const sheetRows={};(data.sheets||[]).forEach(sh=>{sheetRows[sh.properties.title]=((sh.data&&sh.data[0]&&sh.data[0].rowData)||[]).map(r=>(r.values||[]).map(c=>c.formattedValue||''))});
+    // leaders
+    const L=parseLeaders(rec),plan={ops:[],lines:{lead:[],grp:[]}};
+    if(L.length<5)throw{code:'tool_error',message:"l'onglet « Responsables GdM » n'a pas le format attendu."};
+    const cur={};st.leaders.forEach(l=>cur[l.id]=l);const MN=Object.fromEntries(monthsFor(st.cur));const CY=st.cur+'-';
+    const ty=(cell(rec[0],2).match(/(20\d\d)/)||[])[1];if(ty&&+ty!==st.cur)plan.lines.lead.push(`<li class="rm">Le Sheet indique l'année ${ty}, l'application est en ${st.cur} : demandez à Claude de changer d'année avant d'appliquer.</li>`);
+    L.forEach(l=>{const c=cur[l.id];
+      if(!c){plan.ops.push(['set','leaders/'+l.id,{nom:l.nom,ordre:l.ordre,presences:l.presences,depuis:st.cur}]);plan.lines.lead.push(`<li class="add">Nouveau leader : ${esc(l.nom)}</li>`);return}
+      const old=(c.presences||[]).filter(k=>k.startsWith(CY)),keep=(c.presences||[]).filter(k=>!k.startsWith(CY));
+      const d=diffList(old,l.presences);
+      if(d.add.length||d.rem.length||c.ordre!==l.ordre||c.nom!==l.nom||c.retire)plan.ops.push(['update','leaders/'+l.id,{nom:l.nom,ordre:l.ordre,presences:[...keep,...l.presences].sort(),retire:null}]);
+      if(d.add.length||d.rem.length)plan.lines.lead.push(`<li>${esc(l.nom)} : ${d.add.map(k=>`<span class="add">+ ${MN[k]}</span>`).join(' ')} ${d.rem.map(k=>`<span class="rm">− ${MN[k]}</span>`).join(' ')}</li>`)});
+    st.leaders.filter(l=>shownIn(l,st.cur)&&!L.some(x=>x.id===l.id)).forEach(l=>{const hist=(l.presences||[]).some(k=>!k.startsWith(CY));
+      plan.ops.push(hist?['update','leaders/'+l.id,{retire:st.cur}]:['delete','leaders/'+l.id]);plan.lines.lead.push(`<li class="rm">Retiré du suivi ${st.cur} : ${esc(l.nom)}${hist?' (son historique est gardé)':''}</li>`)});
+    // groupes
+    const G={};st.groupes.forEach(g=>G[g.id]=g);const seen=new Set();
+    const handle=(id,nom,type,membres,suivi)=>{seen.add(id);const g=G[id];
+      if(!g){plan.ops.push(['set','groupes/'+id,{nom,type,lieu:'',jour:'',suivi:suivi||'',membres}]);plan.lines.grp.push(`<li class="add">Nouveau groupe : ${esc(nom)} (${membres.length} membres)</li>`);return}
+      const d=diffList(g.membres||[],membres),sv=suivi!=null&&suivi!==(g.suivi||'');
+      if(d.add.length||d.rem.length||sv){const upd={membres};if(suivi!=null)upd.suivi=suivi;plan.ops.push(['update','groupes/'+id,upd]);
+        plan.lines.grp.push(`<li>${esc(g.nom)} : ${d.add.map(m=>`<span class="add">+ ${esc(m)}</span>`).join(', ')}${d.add.length&&d.rem.length?' · ':''}${d.rem.map(m=>`<span class="rm">− ${esc(m)}</span>`).join(', ')}${sv?` ${d.add.length||d.rem.length?'· ':''}suivi : ${esc(suivi||'—')}`:''}</li>`)}};
+    Object.entries(sheetRows).forEach(([t,rows])=>{
+      if(/^Leaders Jeunes [FH]$/.test(t)){parseYouth(t,rows).forEach(y=>handle(y.id,y.nom,y.type,y.membres,null));return}
+      if(cell(rows[3],2).toLowerCase()!=='semaine')return;
+      const p=parseGroup(rows),id=slugify(t);const nm=G[id]?G[id].nom:t.trim().toLowerCase().replace(/(^|\s)\S/g,c=>c.toUpperCase());
+      if(p.membres.length)handle(id,nm,'Groupe de maison',p.membres,p.suivi)});
+    const orphan=st.groupes.filter(g=>!seen.has(g.id));
+    if(st.pres&&st.pres.pending&&plan.lines.lead.length){syncBox(`<h3>Mise à jour depuis le Google Sheet</h3><p class="rm"><b>Attention :</b> des présences enregistrées dans l'application n'ont pas encore été envoyées au Google Sheet. Les reprendre du Sheet maintenant les effacerait.</p><p>Envoyez d'abord les présences au Sheet (bouton « Envoyer au Google Sheet » sous le tableau des leaders), puis relancez la mise à jour.</p><div class="acts"><button class="btn ghost" data-s="close">Fermer</button></div>`);return}
+    st.syncPlan=plan;
+    const n=plan.ops.length;
+    syncBox(`<h3>Mise à jour depuis le Google Sheet</h3>${n?`<p>${n} changement${n>1?'s':''} trouvé${n>1?'s':''}. Vérifiez puis appliquez.</p>`:'<p><b>Tout est déjà à jour</b> : l\'application correspond au Google Sheet.</p>'}
+      ${plan.lines.lead.length?`<b>Suivi des leaders</b><ul>${plan.lines.lead.join('')}</ul>`:''}
+      ${plan.lines.grp.length?`<b>Membres des groupes</b><ul>${plan.lines.grp.join('')}</ul>`:''}
+      ${orphan.length?`<p class="note">Groupes présents dans l'application mais sans onglet dans le Sheet (non modifiés) : ${orphan.map(g=>esc(g.nom)).join(', ')}.</p>`:''}
+      <p class="note">Les réunions saisies dans l'application ne sont pas touchées.</p>
+      <div class="acts">${n?'<button class="btn acc" data-s="apply">Appliquer les changements</button>':''}<button class="btn ghost" data-s="close">${n?'Annuler':'Fermer'}</button></div>`);
+  }catch(e){syncBox(`<h3>Mise à jour depuis le Google Sheet</h3><p class="rm">${esc(mcpMsg(e))}</p><div class="acts"><button class="btn ghost" data-s="retry">Réessayer</button><button class="btn ghost" data-s="close">Fermer</button></div>`)}}
+async function syncApply(btn){const plan=st.syncPlan;if(!plan||!st.db)return;btn.disabled=true;let done=0,fail=0;
+  for(const [op,path,data] of plan.ops){btn.textContent=`Mise à jour… ${done+fail+1}/${plan.ops.length}`;
+    try{const ref=st.db.doc(path);if(op==='set')await ref.set(data);else if(op==='update')await ref.update(data);else await ref.delete();done++}catch(e){fail++}}
+  st.syncPlan=null;
+  syncBox(`<h3>Mise à jour terminée</h3><p>${done} changement${done>1?'s':''} appliqué${done>1?'s':''}${fail?`, <span class="rm">${fail} en échec</span> (relancez la mise à jour)`:''}.</p><p class="note">Dernière mise à jour : ${new Date().toLocaleString('fr-FR',{dateStyle:'short',timeStyle:'short'})}</p><div class="acts"><button class="btn ghost" data-s="close">Fermer</button></div>`);
+  try{await st.db.doc('app/sync').set({at:new Date().toISOString(),par:st.me?st.me.nom:'',changements:done})}catch(e){}
+  toast('Application mise à jour ✓')}
+$('#sync').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;const a=b.dataset.s;
+  if(a==='close'){st.syncPlan=null;syncBox('')}else if(a==='retry')syncPreview();else if(a==='apply')syncApply(b)});
+
+/* ---------- données ---------- */
+function renderAll(){renderLeaders();renderSaisie()}
+$('#date').value=today();
+renderAll();
+let timer=0;
+const ok=s=>{if(!s.metadata.fromCache){clearTimeout(timer);status('')}};
+const fail=e=>{clearTimeout(timer);status(e&&e.code==='revoked'?"L'accès aux données a été retiré.":"Impossible de lire les données pour l'instant.")};
+const LOGIN=`<p class="sub">L'accès au suivi des groupes de maison est réservé aux personnes connectées.</p>
+  <ol><li>Connectez-vous sur <b>claude.ai</b> avec <b>« Continuer avec Google »</b> (ou créez votre compte de la même façon).</li>
+  <li>Rouvrez le lien de cette page envoyé par l'administrateur.</li><li>À la première visite, créez votre profil (nom, rôle, groupe).</li></ol>`;
+(async()=>{
+  const db=await window.claude?.use?.('db');
+  if(!db){gate('Connexion obligatoire',LOGIN);return}
+  const user=await window.claude.use('user');const uid=user&&await user.id();
+  if(!uid){gate('Connexion obligatoire',LOGIN);return}
+  st.db=db;st.uid=uid;st.vals={};st.profils=[];st.keys={};
+  try{st.realOwner=!!(await user.isOwner())}catch(e){st.realOwner=false}
+  st.test=st.realOwner&&store.get('kgm-test')==='1';st.owner=st.realOwner&&!st.test;renderTestBar();
+  try{const me=await user.me();st.defName=me&&me.name||''}catch(e){}
+  try{const w=await user.can('data.write');if(w===false)st.ro=true}catch(e){}
+  timer=setTimeout(()=>status("Les données n'arrivent pas encore. Vérifiez la connexion, elles s'afficheront dès qu'elles seront disponibles."),10000);
+  db.collection('leaders').orderBy('ordre').onSnapshot(s=>{ok(s);st.leaders=s.docs.map(d=>({id:d.id,...d.data()}));renderLeaders()},fail);
+  db.collection('groupes').onSnapshot(s=>{ok(s);st.groupes=s.docs.map(d=>({id:d.id,...d.data()}));
+    const order={'Groupe de maison':0,'Jeunes filles':1,'Jeunes garçons':2};st.groupes.sort((a,b)=>(order[a.type]??3)-(order[b.type]??3)||a.nom.localeCompare(b.nom));
+    const first=!$('#grp').value||!st.groupes.some(g=>g.id===$('#grp').value);fillSelect();if(!$('#onb').hidden)fillOnbGroups();
+    if(first&&st.me&&st.me.groupe&&st.groupes.some(g=>g.id===st.me.groupe))$('#grp').value=st.me.groupe;
+    first?loadMeeting():renderSaisie();if(st.acc)applyAccess.call(null);renderAcc()},fail);
+  db.collection('reunions').onSnapshot(s=>{ok(s);st.reunions=s.docs.map(d=>({id:d.id,...d.data()}));if(!st.rLoaded&&!s.metadata.fromCache){st.rLoaded=true;loadMeeting()}else renderSaisie()},fail);
+  db.collection('profils').onSnapshot(s=>{st.profils=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>a.nom.localeCompare(b.nom));renderAcc();renderPending();computeKeys()},()=>{});
+  db.doc('config/acces').onSnapshot(d=>{if(d.metadata.fromCache&&!d.exists)return;st.cfg=d.exists?d.data():null;st.keys={};st.cfgLoaded=true;computeKeys();if(st.me){st.forceApply=$('#onb').hidden;applyAccess()}},()=>{st.cfgLoaded=true;applyAccess()});
+  db.doc('config/sheet').onSnapshot(d=>{SHEET=d.exists&&d.data().id||'';const a=$('#sheetLink');if(a)a.href=SHEET?'https://docs.google.com/spreadsheets/d/'+SHEET+'/edit':'#'},()=>{});
+  db.doc('config/annee').onSnapshot(d=>{const c=d.exists&&+d.data().courante;if(c&&c!==st.cur){const follow=st.year===st.cur;st.cur=c;if(follow)setYear(c);else renderLeaders()}},()=>{});
+  db.doc('app/presences').onSnapshot(d=>{st.pres=d.exists?d.data():null;renderSaveBar()},()=>{});
+  db.collection('validations').onSnapshot(s=>{st.vals={};s.docs.forEach(d=>st.vals[d.id]=d.data());if(!s.metadata.fromCache)st.valsLoaded=true;renderAcc();renderPending();if(st.me){st.forceApply=$('#onb').hidden;applyAccess()}},()=>{st.valsLoaded=true;applyAccess()});
+  db.doc('profils/'+uid).onSnapshot(d=>{
+    if(!d.exists){if(d.metadata.fromCache)return;st.me=null;$('#who').hidden=true;
+      if(st.ro){gate('Accès en attente',`<p class="sub">Vous êtes bien connecté, mais votre accès ne permet pas encore de créer un compte ici.</p><p>Demandez à l'administrateur de vous inviter sur cette page, puis rechargez la page.</p>`);return}
+      openOnb(false);return}
+    st.me=d.data();if($('#onb').hidden)st.forceApply=true;applyAccess()},fail);
+})();
+}
+</script>
+</body>
+</html>

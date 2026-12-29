@@ -2,6 +2,18 @@
 
 Une entrée par séance, la plus récente en haut. Format : date · qui · ce qui a été fait · décisions · reste à faire.
 
+## 2026-12-29 (suite) · Manuel (avec Claude) · Suivi GdM : version Google Apps Script
+
+**Fait**
+- `suivi-gdm/apps-script/` : même appli et même design, qui tourne avec Google Apps Script (lien unique, intégrable dans un Google Site). Testée en local avec un faux Google : inscription, connexion, droits (un leader ne voit et n'écrit que son groupe), enregistrement des présences dans le Sheet de suivi.
+- Sauvegarde de la version Claude et de ses données dans le Drive (05 Sauvegardes) ; Sheet de données et guide d'installation dans le Drive.
+
+**Décisions**
+- Accès « tout le monde avec le lien » : les leaders n'ont pas tous un compte Kerygma. Connexion par prénom et nom + code personnel choisi à l'inscription.
+
+**Reste à faire**
+- Manuel : installer et déployer avec le guide, puis tester en vrai.
+
 ## 2026-12-29 · Manuel (avec Claude) · module « Suivi des Groupes de Maison » partagé
 
 **Fait**

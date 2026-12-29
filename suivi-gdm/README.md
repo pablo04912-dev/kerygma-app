@@ -31,3 +31,7 @@ Ce fichier ne contient aucune donnée de l'église : les noms, les groupes, les 
 | `validations/<compte>` | rôle accordé par la responsable |
 | `config/acces`, `config/annee`, `config/sheet` | empreintes des mots de passe, année courante, Sheet relié |
 | `app/presences` | envoi au Sheet en attente ou fait |
+
+## Version Google Apps Script (`apps-script/`)
+
+Même appli, même design, qui tourne hors de Claude : `Code.gs` (serveur) et `Index.html` (la page), à coller dans Apps Script depuis le Google Sheet de données du module (dans le Drive "Kerygma App"). Accessible à tout le monde avec le lien, sans compte Claude ni Google : connexion par prénom et nom + code personnel, inscription avec les mots de passe de rôle. Les droits sont vérifiés côté serveur, et les présences des leaders s'écrivent directement dans le Google Sheet de suivi. Le guide d'installation est dans le Drive.
